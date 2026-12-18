@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHIHAB X HOSTING — Python Hosting</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a1a;--p1:#14112a;--p2:#1c1838;--line:#2b2650;--tx:#ece9ff;--mu:#8f8ab8;--ac:#8b7bff;--ac2:#ffb454;--ok:#3ddc97;--er:#ff5d73;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px 'Hind Siliguri','Sora',sans-serif;min-height:100vh}
+h1,h2,h3,.brand{font-family:'Sora','Hind Siliguri',sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.btn{background:var(--ac);color:#10092e;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.1)}.btn.g{background:var(--p2);color:var(--tx);border:1px solid var(--line)}
+.btn.d{background:var(--er);color:#fff}.btn.s{padding:6px 10px;font-size:13px}.btn.w{width:100%}
+input,select,textarea{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;outline:0}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+label{display:block;color:var(--mu);font-size:13px;margin:12px 0 5px}
+/* auth */
+#auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{padding:56px;background:radial-gradient(900px 500px at 20% 10%,var(--g1),transparent),var(--p1);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.brand{font-size:24px;font-weight:700;display:flex;gap:10px;align-items:center}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#10092e;font-weight:700}
+.hero h1{font-size:44px;line-height:1.2;max-width:460px}
+.term{background:#090818;border:1px solid var(--line);border-radius:12px;padding:16px;font:13px/1.7 'JetBrains Mono',monospace;color:#b9b3ee;margin-top:28px;max-width:460px}
+.term b{color:var(--ok);font-weight:400}
+.formw{display:grid;place-items:center;padding:32px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.fbox{width:100%;max-width:400px}
+.tabs{display:flex;gap:6px;background:var(--p2);padding:4px;border-radius:12px;margin:18px 0}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;cursor:pointer;color:var(--mu)}
+.tabs button.on{background:var(--ac);color:#10092e;font-weight:600}
+.sep{text-align:center;color:var(--mu);margin:14px 0;font-size:13px}
+.note{font-size:12px;color:var(--mu);margin-top:14px;line-height:1.6}
+.hero .brand{font-size:22px}aside .brand{font-size:15px}.who{flex-wrap:wrap}
+/* app */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--p1);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .brand{padding:4px 10px 18px}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:10px 12px;border-radius:10px;color:var(--mu);cursor:pointer;text-align:left;margin-bottom:2px}
+.nav button:hover{background:var(--p2);color:var(--tx)}
+.nav button.on{background:var(--p2);color:var(--tx);box-shadow:inset 3px 0 var(--ac)}
+.nav small{display:block;color:var(--mu);padding:14px 12px 6px;font-size:12px}
+main{padding:24px 28px 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.top h2{font-size:24px}.who{display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#10092e;font-weight:700}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;background:var(--p2);border:1px solid var(--line)}
+.badge.ok{color:var(--ok)}.badge.er{color:var(--er)}.badge.pr{color:var(--ac2)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
+.stat .v{font:700 28px 'Sora';margin-top:4px}.stat .l{color:var(--mu);font-size:13px}
+.bar{height:8px;background:var(--p2);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;color:var(--mu);font-weight:500;font-size:13px}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--mu);cursor:pointer}
+.drop.on,.drop:hover{border-color:var(--ac);color:var(--tx)}
+.console{background:#07060f;border:1px solid var(--line);border-radius:12px;padding:14px;height:300px;overflow:auto;font:13px/1.6 'JetBrains Mono',monospace;color:#b9f5d6;white-space:pre-wrap}
+.code{height:300px;font:13px/1.6 'JetBrains Mono',monospace;background:#07060f}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.sw{position:relative;width:42px;height:24px;flex:none}.sw input{opacity:0;position:absolute;inset:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;background:var(--p2);border:1px solid var(--line);border-radius:99px}.sw i:after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--mu);transition:.2s}
+.sw input:checked+i{background:var(--ac)}.sw input:checked+i:after{left:21px;background:#fff}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan.cur{border-color:var(--ac2)}.plan h3{font-size:20px}.plan ul{padding-left:18px;color:var(--mu);line-height:1.9;margin:10px 0}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--p2);border:1px solid var(--ac);padding:12px 16px;border-radius:12px;z-index:9}
+.mb{display:none}
+@media(max-width:860px){#auth{grid-template-columns:1fr}.hero{display:none}#app{grid-template-columns:1fr}
+aside{position:fixed;left:-260px;width:240px;z-index:5;transition:.2s}aside.open{left:0}.mb{display:inline-block}.two{grid-template-columns:1fr}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== premium ===== */
+body{background:radial-gradient(900px 500px at 85% -10%,var(--g1) 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,var(--g2) 0%,transparent 55%),var(--bg);background-attachment:fixed}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),var(--p1);backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s,border-color .2s}
+.grid>.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.btn{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));box-shadow:0 6px 18px -6px color-mix(in srgb,var(--ac) 70%,transparent);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn.g{background:var(--p2);box-shadow:none}.btn.d{background:linear-gradient(135deg,#ff5d73,#e0405a);box-shadow:0 6px 18px -6px rgba(255,93,115,.6)}
+.stat .v{background:linear-gradient(90deg,#fff,#c9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden}.hero:before,.hero:after{content:'';position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.35;animation:fl 9s ease-in-out infinite alternate}
+.hero:before{background:var(--ac);right:-100px;top:-80px}.hero:after{background:var(--ac2);left:-120px;bottom:-120px;opacity:.18;animation-delay:-4s}
+.hero>*{position:relative;z-index:1}@keyframes fl{to{transform:translate(-40px,50px) scale(1.15)}}
+.hero h1{background:linear-gradient(90deg,#fff 30%,#b9b0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font:500 13px 'Hind Siliguri',sans-serif}
+.chips span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.term{box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}.fbox{box-shadow:0 30px 80px -30px color-mix(in srgb,var(--ac) 45%,transparent)}
+aside{background:color-mix(in srgb,var(--p1) 85%,transparent);backdrop-filter:blur(14px)}
+.nav button{transition:background .15s,color .15s}.nav button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 22%,transparent),transparent)}
+tr:hover td{background:rgba(255,255,255,.025)}
+.badge.ok:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 28%,transparent),color-mix(in srgb,var(--ac2) 12%,transparent)),var(--p1)}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bars .b span{width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#000));animation:gr .6s both;transform-origin:bottom}
+.bars em{font:600 12px Sora,sans-serif;font-style:normal}.bars small{color:var(--mu);font-size:11px}@keyframes gr{from{transform:scaleY(0)}}
+#pg>*{animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.fab{position:fixed;left:16px;bottom:16px;z-index:8;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2aabee,#229ed9);box-shadow:0 8px 24px -6px #229ed9;text-decoration:none;font-size:22px}
+input[type=color]{height:42px;padding:4px;cursor:pointer}input[type=range]{padding:0}
+#cp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:start center;padding-top:14vh;z-index:20}#cp .card{width:min(520px,92vw)}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="hero">
+    <div class="brand"><span class="logo" data-l>SX</span><span data-n>SHIHAB X HOSTING</span></div>
+    <div>
+      <h1>Your Python code, always online.</h1>
+      <div class="term">$ shx deploy bot.py<br><b>✔ Uploaded</b> bot.py (4.2 KB)<br><b>✔ Installed</b> requirements.txt<br><b>● Running</b> uptime 99.9%</div><div class="chips"><span>⚡ Instant deploy</span><span>🔒 Isolated containers</span><span>🐙 GitHub Deploy</span><span>📟 Live Console</span></div>
+    </div>
+    <div><div class="note" style="margin:0 0 12px">Bots, APIs, scripts — host every kind of .py file.</div><a class="btn g s" style="text-decoration:none" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support</a></div>
+  </div>
+  <div class="formw"><div class="fbox card">
+    <h2 id="at">Welcome</h2>
+    <div class="tabs"><button class="on" data-m="in">Login</button><button data-m="up">Sign up</button></div>
+    <button class="btn g w" id="gG">Continue with Google</button>
+    <div style="height:8px"></div>
+    <button class="btn g w" id="gH">Continue with GitHub</button>
+    <div class="sep">or continue with email</div>
+    <form id="af">
+      <div id="nm" class="hide"><label>Name</label><input id="an" placeholder="Your name"></div>
+      <label>Email</label><input id="ae" type="email" required placeholder="you@gmail.com">
+      <label>Password</label><input id="ap" type="password" required minlength="6" placeholder="At least 6 characters">
+      <div style="height:16px"></div>
+      <button class="btn w" id="sb">Log in</button>
+    </form>
+    <p class="note" id="fm"></p><a class="btn g s w" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support — Telegram Channel</a>
+  </div></div>
+</section>
+
+<div id="app" class="hide">
+  <aside id="sd"><div class="brand"><span class="logo" data-l>SX</span><span data-n>SHIHAB X HOSTING</span></div><nav class="nav" id="nv"></nav></aside>
+  <main>
+    <div class="top">
+      <div class="row"><button class="btn g s mb" id="mn">☰</button><h2 id="pt"></h2></div>
+      <div class="who"><button class="btn g s" onclick="cpOpen()" title="Ctrl+K">🔍</button><a class="btn s" style="text-decoration:none" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support</a><span class="badge" id="rb"></span><div style="text-align:right"><div id="un"></div><div class="note" style="margin:0" id="ue"></div></div><div class="av" id="uv"></div><button class="btn g s" id="lo">Log out</button></div>
+    </div>
+    <div id="pg"></div>
+  </main>
+</div>
+<div id="cp" class="hide"><div class="card"><input id="cq" placeholder="Where to?? (Ctrl+K)"><div id="cl"></div></div></div>
+<a class="fab" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener" title="Support">💬</a>
+<div id="toast" class="hide"></div>
+
+<script src="/config.js"></script>
+<script type="module">
+/* ============ FIREBASE CONFIG ============
+   Firebase Console → Project settings → Your apps → Web app and paste it here.
+   Leave empty to run in demo mode. Put the admin email in ADMIN_EMAILS. */
+const CFG=window.SHX_CONFIG||{};
+const FIREBASE_CONFIG = CFG.firebase||{ apiKey:"", authDomain:"", projectId:"", appId:"" };
+const ADMIN_EMAILS = CFG.adminEmails||["shihabxhosting@gmail.com"];
+const API_URL = CFG.serverMode?location.origin:""; // set automatically when served by run.py; empty = demo mode
+/* ======================================== */
+
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const live = !!FIREBASE_CONFIG.apiKey; let fb={};
+const API=API_URL.replace(/\/$/,'');
+async function api(path,opt={}){const h={...(opt.headers||{})};if(live&&fb.auth&&fb.auth.currentUser)h.Authorization='Bearer '+await fb.auth.currentUser.getIdToken();
+ if(opt.json){h['Content-Type']='application/json';opt.body=JSON.stringify(opt.json)}
+ const r=await fetch(API+path,{...opt,headers:h});if(!r.ok){let m=r.statusText;try{m=(await r.json()).detail||m}catch{}throw new Error(m)}
+ return (r.headers.get('content-type')||'').includes('json')?r.json():r.text()}
+async function sync(){if(!API)return;try{const me=await api('/api/me');S.user.role=me.role;S.user.plan=me.plan;
+ const c=await api('/api/config');S.plans=c.plans;delete c.plans;S.cfg=c;applyTheme(c.theme);
+ S.projects=(await api('/api/projects')).map(p=>({...p,logs:[]}));S.env=await api('/api/env');
+ if(me.role==='admin'){S.users=await api('/api/admin/users');S.sys=await api('/api/admin/system');S.audit=await api('/api/admin/audit')}}catch(e){toast(e.message)}}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2600)};
+
+/* ---------- theme & palette ---------- */
+const PRE={violet:{ac:'#8b7bff',ac2:'#ffb454',bg:'#0c0a1a',p1:'#14112a',p2:'#1c1838',line:'#2b2650',g1:'#2b2170',g2:'#3a1d5c'},
+ emerald:{ac:'#34d399',ac2:'#fbbf24',bg:'#07110e',p1:'#0e1b17',p2:'#14271f',line:'#1f3a2f',g1:'#0f4a38',g2:'#123a4a'},
+ ocean:{ac:'#38bdf8',ac2:'#a78bfa',bg:'#060d18',p1:'#0d1726',p2:'#132036',line:'#1f3354',g1:'#0b3a6b',g2:'#2a2a6b'},
+ sunset:{ac:'#fb923c',ac2:'#f472b6',bg:'#130a0a',p1:'#1d1110',p2:'#2a1815',line:'#46261f',g1:'#6b2410',g2:'#5b1d44'},
+ rose:{ac:'#fb7185',ac2:'#fcd34d',bg:'#14080d',p1:'#1e0f16',p2:'#2b1520',line:'#4a2234',g1:'#6b1d3a',g2:'#4a1d5c'},
+ mono:{ac:'#e5e7eb',ac2:'#9ca3af',bg:'#09090b',p1:'#111113',p2:'#1a1a1e',line:'#2a2a30',g1:'#26262c',g2:'#18181c'}};
+function applyTheme(t){t=t||{};const b=PRE[t.preset]||PRE.violet,v={...b,...(t.ac?{ac:t.ac}:{}),...(t.ac2?{ac2:t.ac2}:{})},R=document.documentElement.style;
+ for(const k of ['ac','ac2','bg','p1','p2','line','g1','g2'])R.setProperty('--'+k,v[k]);R.setProperty('--r',(t.r||14)+'px');
+ document.querySelectorAll('[data-n]').forEach(e=>e.textContent=t.name||'SHIHAB X HOSTING');document.querySelectorAll('[data-l]').forEach(e=>e.textContent=t.logo||'SX');
+ document.title=(t.name||'SHIHAB X HOSTING')+' — Python Hosting'}
+if(API)fetch(API+'/api/config').then(r=>r.json()).then(c=>applyTheme(c.theme)).catch(()=>{});
+/* command palette (Ctrl+K) */
+const cp=$('#cp'),cq=$('#cq'),cl=$('#cl');
+function cpList(){const s=cq.value.toLowerCase();cl.innerHTML=[...(isA()?AN:[]),...UN].filter(([k,x])=>x.toLowerCase().includes(s)).map(([k,x])=>`<button class="btn g w" style="text-align:left;margin-top:6px" data-k="${k}">${x}</button>`).join('');
+ cl.querySelectorAll('button').forEach(b=>b.onclick=()=>{cp.classList.add('hide');go(b.dataset.k)})}
+window.cpOpen=()=>{if(!S.user)return;cp.classList.remove('hide');cq.value='';cpList();cq.focus()};
+cq.oninput=cpList;cp.onclick=e=>{if(e.target===cp)cp.classList.add('hide')};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();cpOpen()}if(e.key==='Escape')cp.classList.add('hide');if(e.key==='Enter'&&!cp.classList.contains('hide')){const b=cl.querySelector('button');if(b)b.click()}});
+function tkInit(){if(!API){$('#tl').textContent='This feature works when the server (run.py) is running.';return}
+ const list=async()=>{const r=await api('/api/tickets');$('#tl').innerHTML=r.map(t=>`<button class="btn g w" style="text-align:left;margin-bottom:6px" data-i="${t.id}">#${t.id} ${esc(t.subject)} <span class="badge ${t.status==='open'?'ok':''}">${t.status}</span>${isA()?'<br><small>'+esc(t.owner)+'</small>':''}</button>`).join('')||'No tickets yet';$('#tl').querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.i))};
+ const show=async id=>{const r=await api('/api/tickets/'+id);$('#tv').innerHTML=`<h3>#${id} ${esc(r.subject)}</h3>`+r.msgs.map(m=>`<div class="tog" style="display:block"><b>${m.who==='admin'?'🛡️ Support':esc(m.who)}</b> <small class="note">${esc(m.ts)}</small><div>${esc(m.body)}</div></div>`).join('')+(r.status==='open'?`<textarea id="rb" rows="3" placeholder="Write a reply"></textarea><div class="row" style="margin-top:8px"><button class="btn s" id="rs">Send</button><button class="btn g s" id="rc">Close</button></div>`:'<p class="note">Ticket closed</p>');
+  if(r.status==='open'){$('#rs').onclick=async()=>{try{await api('/api/tickets/'+id+'/reply',{method:'POST',json:{body:$('#rb').value}});show(id)}catch(e){toast(e.message)}};$('#rc').onclick=async()=>{await api('/api/tickets/'+id+'/close',{method:'POST'});list();show(id)}}};
+ const n=$('#tn');if(n)n.onclick=async()=>{try{await api('/api/tickets',{method:'POST',json:{subject:$('#ts').value,body:$('#tb').value}});toast('Ticket sent');$('#ts').value=$('#tb').value='';list()}catch(e){toast(e.message)}};
+ list().catch(e=>toast(e.message))}
+/* ---------- state ---------- */
+const S={user:null,page:'',
+ plans:[{n:'Free',pr:'BDT 0',pj:2,ram:256,st:'500 MB',f:['2 projects','256 MB RAM','Community support']},
+        {n:'Pro',pr:'BDT 499/month',pj:10,ram:1024,st:'5 GB',f:['10 projects','1 GB RAM','24/7 Uptime','GitHub Deploy']},
+        {n:'Ultra',pr:'BDT 1499/month',pj:50,ram:4096,st:'25 GB',f:['50 projects','4 GB RAM','Priority support','Custom domain']}],
+ projects:[{id:1,name:'telegram-bot',file:'bot.py',st:'running',cpu:12,ram:88,up:'3d 4h',owner:'rahim@gmail.com',py:'3.12',auto:true,logs:['[boot] Python 3.12','[ok] Bot started','[msg] 12 updates processed']},
+           {id:2,name:'flask-api',file:'app.py',st:'stopped',cpu:0,ram:0,up:'—',owner:'rahim@gmail.com',py:'3.11',auto:false,logs:['[stop] Process exited (0)']},
+           {id:3,name:'scraper',file:'main.py',st:'running',cpu:31,ram:140,up:'9h',owner:'sara@gmail.com',py:'3.12',auto:true,logs:['[ok] Scraped 240 items']}],
+ users:[{e:'rahim@gmail.com',n:'Rahim',plan:'Pro',role:'user',ban:false,j:'2026-10-02'},{e:'sara@gmail.com',n:'Sara',plan:'Free',role:'user',ban:false,j:'2026-11-14'},{e:'tanvir@gmail.com',n:'Tanvir',plan:'Ultra',role:'user',ban:false,j:'2026-12-01'}],
+ env:[{k:'BOT_TOKEN',v:'••••••••'}],gh:null,audit:['Admin started the system'],
+ cfg:{maint:false,reg:true,maxmb:25,ann:''},sys:{cpu:42,ram:61,disk:38}};
+const my=()=>S.projects.filter(p=>p.owner===S.user.email);
+const isA=()=>S.user.role==='admin';
+const log=m=>S.audit.unshift(new Date().toLocaleTimeString()+' — '+m);
+
+/* ---------- auth ---------- */
+let mode='in';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#nm').classList.toggle('hide',mode==='in');$('#sb').textContent=mode==='in'?'Log in':'Create account'});
+$('#fm').textContent=live?'':'Demo mode: enter any email and password. Use "shihabxhosting@gmail.com" to open the admin panel. Real login is enabled once the Firebase config is set.';
+function enter(email,name){
+  const role=ADMIN_EMAILS.includes(email)?'admin':'user';
+  if(!S.users.find(u=>u.e===email)&&role!=='admin')S.users.push({e:email,n:name||email.split('@')[0],plan:'Free',role:'user',ban:false,j:new Date().toISOString().slice(0,10)});
+  const rec=S.users.find(u=>u.e===email);
+  if(rec&&rec.ban)return toast('This account has been banned');
+  S.user={email,name:name||email.split('@')[0],role,plan:rec?rec.plan:'Ultra'};
+  $('#auth').classList.add('hide');$('#app').classList.remove('hide');if(API){S.projects=[];S.users=[];S.env=[]}S.page=isA()?'a_over':'overview';build();sync().then(()=>{if(!isA()&&S.page.startsWith('a_'))S.page='overview';if(isA()&&!S.page.startsWith('a_'))S.page='a_over';build()});
+}
+async function initFb(){
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [a,au]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);
+  const app=a.initializeApp(FIREBASE_CONFIG);fb={au,auth:au.getAuth(app)};
+  au.onAuthStateChanged(fb.auth,u=>{if(u)enter(u.email||u.uid+'@github',u.displayName)});
+}
+if(live)initFb().catch(e=>toast('Firebase Failed to load: '+e.message));
+async function social(kind){
+  if(!live)return enter(kind==='g'?'rahim@gmail.com':'dev@github.com',kind==='g'?'Rahim':'GitHub Dev');
+  try{const p=kind==='g'?new fb.au.GoogleAuthProvider():new fb.au.GithubAuthProvider();if(kind==='h')p.addScope('repo');await fb.au.signInWithPopup(fb.auth,p)}catch(e){toast(e.message)}
+}
+$('#gG').onclick=()=>social('g');$('#gH').onclick=()=>social('h');
+$('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value;
+  if(!live)return enter(em,$('#an').value.trim());
+  try{mode==='in'?await fb.au.signInWithEmailAndPassword(fb.auth,em,pw):await fb.au.createUserWithEmailAndPassword(fb.auth,em,pw)}catch(x){toast(x.message)}};
+$('#lo').onclick=async()=>{if(live)await fb.au.signOut(fb.auth);S.user=null;$('#app').classList.add('hide');$('#auth').classList.remove('hide')};
+$('#mn').onclick=()=>$('#sd').classList.toggle('open');
+
+/* ---------- navigation ---------- */
+const UN=[['overview','🏠 Dashboard'],['projects','📦 My Projects'],['upload','⬆️ Upload Files'],['editor','📝 Code Editor'],['console','🖥️ Live Console'],['env','🔐 Environment'],['github','🐙 GitHub'],['templates','🧩 Templates'],['tickets','🎫 Support Tickets'],['plan','💎 Plans & Coupons'],['settings','⚙️ Settings']];
+const AN=[['a_over','📊 Admin Overview'],['a_users','👥 User Management'],['a_proj','🗂️ All Projects'],['a_plans','💳 Plans & Pricing'],['a_sys','🧠 Server Monitor'],['a_ann','📢 Announcements'],['a_audit','🧾 Audit Log'],['a_theme','🎨 Theme Studio'],['a_coupons','🏷️ Coupon Manager'],['a_tickets','📨 Ticket Inbox'],['a_cfg','🛠️ Site Control']];
+function build(){
+  const u=S.user;$('#un').textContent=u.name;$('#ue').textContent=u.email;$('#uv').textContent=u.name[0].toUpperCase();
+  $('#rb').textContent=isA()?'Admin':u.plan;$('#rb').className='badge '+(isA()?'pr':'ok');
+  const mk=l=>l.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+  $('#nv').innerHTML=(isA()?'<small>Admin</small>'+mk(AN)+'<small>User view</small>':'')+mk(UN)+'<small>Help</small><a class="btn g s w" style="display:block;text-align:center;text-decoration:none" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support (Telegram)</a>';
+  $('#nv').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.page=b.dataset.k;$('#sd').classList.remove('open');render()});
+  render();
+}
+function render(){
+  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.page));
+  const all=[...UN,...AN];$('#pt').textContent=all.find(x=>x[0]===S.page)[1].replace(/^\S+\s/,'');
+  $('#pg').innerHTML=(S.cfg.ann?`<div class="card" style="border-color:var(--ac2);margin-bottom:14px">📢 ${esc(S.cfg.ann)}</div>`:'')+P[S.page]();
+  const f=AF[S.page];if(f)f();
+}
+const stat=(l,v,x='')=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div>${x}</div>`;
+const meter=(v)=>`<div class="bar"><i style="width:${v}%"></i></div>`;
+const stb=s=>`<span class="badge ${s==='running'?'ok':'er'}">${s==='running'?'Running':'Stopped'}</span>`;
+
+/* ---------- pages ---------- */
+const bars=items=>{const mx=Math.max(1,...items.map(i=>i[1]));return '<div class="bars">'+items.map(([l,v])=>`<div class="b"><em>${v}</em><span style="height:${Math.max(4,v/mx*100)}px"></span><small>${esc(l)}</small></div>`).join('')+'</div>'};
+const P={
+templates(){return '<div class="grid" id="tpl"></div>'},
+tickets(){return `<div class="two"><div class="card"><h3>New ticket</h3><label>Subject</label><input id="ts"><label>Details</label><textarea id="tb" rows="4"></textarea><br><br><button class="btn" id="tn">Send</button></div><div class="card"><h3>My tickets</h3><div id="tl" style="margin-top:10px"></div></div></div><div class="card" id="tv" style="margin-top:14px"><p class="note">Select a ticket</p></div>`},
+a_tickets(){return `<div class="two"><div class="card"><h3>All tickets</h3><div id="tl" style="margin-top:10px"></div></div><div class="card" id="tv"><p class="note">Select a ticket</p></div></div>`},
+a_theme(){const t=S.cfg.theme||{},b=PRE[t.preset]||PRE.violet;return `<div class="card"><h3>Preset themes</h3><div class="row" style="margin:12px 0">${Object.keys(PRE).map(k=>`<button class="btn g" data-p="${k}" style="border:2px solid ${(t.preset||'violet')===k?'var(--ac)':'var(--line)'}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,${PRE[k].ac},${PRE[k].ac2});margin-right:6px;vertical-align:-2px"></span>${k}</button>`).join('')}</div>
+<div class="two"><div><label>Primary color</label><input type="color" id="tc1" value="${t.ac||b.ac}"></div><div><label>Secondary color</label><input type="color" id="tc2" value="${t.ac2||b.ac2}"></div></div>
+<div class="two"><div><label>Site name</label><input id="tn1" maxlength="30" value="${esc(t.name||'SHIHAB X HOSTING')}"></div><div><label>Logo text (1–3 characters)</label><input id="tl1" maxlength="3" value="${esc(t.logo||'SX')}"></div></div>
+<label>Corner roundness</label><input type="range" id="tr1" min="4" max="28" value="${t.r||14}"><br><br><div class="row"><button class="btn" id="ts1">Save theme</button><button class="btn g" id="tx1">Reset to default</button></div><p class="note">Changes preview instantly. Saving applies the theme for all users.</p></div>`},
+a_coupons(){return `<div class="card"><div class="row"><select id="cp1" style="max-width:160px">${S.plans.map(p=>`<option>${p.n}</option>`).join('')}</select><input id="cd" type="number" value="30" style="max-width:110px" title="days"><input id="cu" type="number" value="1" style="max-width:110px" title="Number of uses"><button class="btn" id="cn">Create coupon</button></div><div class="tw"><table><tr><th>Code</th><th>Plan</th><th>days</th><th>Left</th><th></th></tr><tbody id="cb"></tbody></table></div></div>`},
+overview(){const m=my(),r=m.filter(p=>p.st==='running').length,pl=S.plans.find(p=>p.n===S.user.plan)||S.plans[2];
+ return `<div class="card welcome"><div><h3>Welcome, ${esc(S.user.name)} 👋</h3><p class="note" style="margin:6px 0 0">See all your projects at a glance.</p></div><button class="btn" onclick="go('upload')">＋ New deploy</button></div><div class="grid">${stat('Total projects',m.length+' / '+pl.pj,meter(m.length/pl.pj*100))}${stat('Running projects',r)}${stat('RAM usage',m.reduce((a,p)=>a+p.ram,0)+' MB',meter(m.reduce((a,p)=>a+p.ram,0)/pl.ram*100))}${stat('Plan',S.user.plan)}</div>
+ <div class="card" style="margin-bottom:14px"><h3>RAM by project (MB)</h3>${m.length?bars(m.map(p=>[p.name,p.ram])):'<p class="note">No projects yet</p>'}</div><div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="row"><button class="btn" onclick="go('upload')">Upload new file</button><button class="btn g" onclick="go('github')">GitHub Connect Repo</button><button class="btn g" onclick="go('console')">Open console</button></div></div>`},
+projects(){const m=my();return `<div class="card tw"><table><tr><th>Name</th><th>File</th><th>Status</th><th>CPU/RAM</th><th>Uptime</th><th>Actions</th></tr>${m.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.file)}</td><td>${stb(p.st)}</td><td>${p.cpu}% / ${p.ram}MB</td><td>${p.up}</td><td class="row"><button class="btn s" onclick="act(${p.id},'${p.st==='running'?'stop':'start'}')">${p.st==='running'?'Stop':'Start'}</button><button class="btn g s" onclick="act(${p.id},'restart')">Restart</button><button class="btn g s" onclick="view(${p.id})">Logs</button><button class="btn d s" onclick="act(${p.id},'delete')">Delete</button></td></tr>`).join('')||'<tr><td colspan=6>No projects yet. Upload a file to get started.</td></tr>'}</table></div>`},
+upload(){return `<div class="drop" id="dz">Drop .py, .zip or requirements.txt files here, or click to browse<input type="file" id="fi" multiple accept=".py,.zip,.txt,.json,.env" class="hide"></div>
+ <div class="card" style="margin-top:14px"><div class="two"><div><label>Project name</label><input id="pn" placeholder="my-bot"></div><div><label>Python Version</label><select id="pv"><option>3.12</option><option>3.11</option><option>3.10</option><option>3.9</option></select></div></div>
+ <label>Start Command</label><input id="sc" value="python main.py"><div class="tog"><span>Auto-restart on crash</span><span class="sw"><input type="checkbox" id="ar" checked><i></i></span></div><div id="fl" class="note"></div><br><button class="btn" id="dp">Deploy </button></div>`},
+editor(){return `<div class="card"><div class="row" style="margin-bottom:10px"><select id="es" style="max-width:220px">${my().map(p=>`<option value="${p.id}">${esc(p.file)} — ${esc(p.name)}</option>`).join('')}</select><button class="btn s" id="sv">Save</button><button class="btn g s" id="sr">Save & Restart</button></div><textarea class="code" id="ed" spellcheck="false">import time\n\nprint("Hello from SHIHAB X HOSTING!")\nwhile True:\n    time.sleep(60)</textarea></div>`},
+console(){return `<div class="card"><div class="row" style="margin-bottom:10px"><select id="cs" style="max-width:220px">${my().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn g s" id="cc">Clear</button></div><div class="console" id="co"></div><div class="row" style="margin-top:10px"><input id="ci" placeholder="pip install requests" style="flex:1"><button class="btn s" id="cr">Run</button></div></div>`},
+env(){return `<div class="card"><div class="row"><input id="ek" placeholder="KEY" style="flex:1"><input id="ev" placeholder="value" style="flex:2"><button class="btn" id="ea">Add</button></div><div class="tw"><table><tr><th>Key</th><th>Value</th><th></th></tr>${S.env.map((e,i)=>`<tr><td>${esc(e.k)}</td><td>${esc(e.v)}</td><td><button class="btn d s" onclick="delEnv(${i})">Delete</button></td></tr>`).join('')}</table></div><p class="note">Keep tokens and secrets here instead of writing them in your code.</p></div>`},
+github(){return S.gh?`<div class="card"><h3>${esc(S.gh.repo)}</h3><p class="note">Branch: ${esc(S.gh.br)} • Connected</p><div class="tog"><span>Auto-deploy on push</span><span class="sw"><input type="checkbox" checked><i></i></span></div><div class="row" style="margin-top:14px"><button class="btn" id="gd">Deploy now</button><button class="btn d" id="gx">Disconnect</button></div></div>`
+ :`<div class="card"><label>GitHub Repo (owner/name)</label><input id="gr" placeholder="rahim/my-bot"><label>Branch</label><input id="gb" value="main"><br><br><button class="btn" id="gc">Connect repo</button><p class="note">Pulling real repos requires the server backend (git clone via run.py).</p></div>`},
+plan(){return `<div class="grid">${S.plans.map(p=>`<div class="card plan ${p.n===S.user.plan?'cur':''}"><h3>${p.n}</h3><div class="v" style="font:700 24px Sora">${p.pr}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p.n===S.user.plan?'g':''} w" onclick="setPlan('${p.n}')">${p.n===S.user.plan?'Current plan':'Upgrade'}</button></div>`).join('')}</div><div class="card"><h3>🎁 Coupon code</h3><div class="row" style="margin-top:10px"><input id="rc1" placeholder="SX-XXXXXX" style="max-width:260px"><button class="btn" id="rr">Redeem</button></div><p class="note"><a href="https://t.me/ShihabxHosting" target="_blank" rel="noopener" style="color:var(--ac2)">Telegram Support</a> to get a coupon.</p></div>`},
+settings(){return `<div class="card"><label>Name</label><input id="sn" value="${esc(S.user.name)}"><div class="tog"><span>Email notifications</span><span class="sw"><input type="checkbox" checked><i></i></span></div><div class="tog"><span>Crash alerts</span><span class="sw"><input type="checkbox" checked><i></i></span></div><br><button class="btn" id="ss">Save</button></div>`},
+/* admin */
+a_over(){const r=S.projects.filter(p=>p.st==='running').length;
+ return `<div class="grid">${stat('Total users',S.users.length)}${stat('Total projects',S.projects.length)}${stat('Running projects',r)}${stat('Paid users',S.users.filter(u=>u.plan!=='Free').length)}${stat('Monthly revenue (estimated)','BDT '+S.users.reduce((a,u)=>a+({Pro:499,Ultra:1499}[u.plan]||0),0))}</div>
+ <div class="card" style="margin-bottom:14px"><h3>Users by plan</h3>${bars(S.plans.map(p=>[p.n,S.users.filter(u=>u.plan===p.n).length]))}</div><div class="card"><h3 style="margin-bottom:8px">Recent activity</h3>${S.audit.slice(0,6).map(a=>`<div class="tog">${esc(a)}</div>`).join('')}</div>`},
+a_users(){return `<div class="card tw"><input id="uq" placeholder="Search users..." style="max-width:280px;margin-bottom:10px"><table><tr><th>User</th><th>Plan</th><th>Role</th><th>Status</th><th>Actions</th></tr><tbody id="ub"></tbody></table></div>`},
+a_proj(){return `<div class="card tw"><table><tr><th>Project</th><th>Owner</th><th>Status</th><th>RAM</th><th>Actions</th></tr>${S.projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.owner)}</td><td>${stb(p.st)}</td><td>${p.ram}MB</td><td class="row"><button class="btn s" onclick="act(${p.id},'${p.st==='running'?'stop':'start'}')">${p.st==='running'?'Force Stop':'Start'}</button><button class="btn d s" onclick="act(${p.id},'delete')">Delete</button></td></tr>`).join('')}</table></div>`},
+a_plans(){return `<div class="grid">${S.plans.map((p,i)=>`<div class="card"><h3>${p.n}</h3><label>Project limit</label><input type="number" value="${p.pj}" data-i="${i}" data-f="pj"><label>RAM (MB)</label><input type="number" value="${p.ram}" data-i="${i}" data-f="ram"><label>Price</label><input value="${esc(p.pr)}" data-i="${i}" data-f="pr"></div>`).join('')}</div><button class="btn" id="sp">Save plans</button>`},
+a_sys(){const s=S.sys;return `<div class="grid">${stat('CPU',s.cpu+'%',meter(s.cpu))}${stat('RAM',s.ram+'%',meter(s.ram))}${stat('Disk',s.disk+'%',meter(s.disk))}</div><div class="card"><div class="row"><button class="btn g" onclick="log('Clear cache');toast('Cache cleared')">Clear cache</button><button class="btn g" onclick="bulk('start')">Restart all projects</button><button class="btn d" onclick="bulk('stop')">Stop all</button></div></div>`},
+a_ann(){return `<div class="card"><label>Message for all users</label><textarea id="an2" rows="3">${esc(S.cfg.ann)}</textarea><br><br><div class="row"><button class="btn" id="ap2">Publish</button><button class="btn g" id="ax">Remove</button></div></div>`},
+a_audit(){return `<div class="card">${S.audit.map(a=>`<div class="tog">${esc(a)}</div>`).join('')}</div>`},
+a_cfg(){const t=(k,l)=>`<div class="tog"><span>${l}</span><span class="sw"><input type="checkbox" data-c="${k}" ${S.cfg[k]?'checked':''}><i></i></span></div>`;
+ return `<div class="card">${t('maint','Maintenance mode')}${t('reg','Allow new registrations')}<label>Max upload size (MB)</label><input type="number" id="mx" value="${S.cfg.maxmb}"><br><br><button class="btn" id="sc2">Save</button></div>`}
+};
+
+/* ---------- actions ---------- */
+window.go=k=>{S.page=k;render()};
+async function remoteAct(p,a){if(a==='delete'&&!confirm('Delete '+p.name+'?'))return;
+ try{await api('/api/projects/'+p.id+(a==='delete'?'':'/'+a),{method:a==='delete'?'DELETE':'POST'});toast(p.name+' → '+a);await sync();render()}catch(e){toast(e.message)}}
+window.delEnv=async i=>{if(API){try{await api('/api/env/'+encodeURIComponent(S.env[i].k),{method:'DELETE'});await sync()}catch(e){toast(e.message)}}else S.env.splice(i,1);render()};
+window.bulk=async a=>{if(API){try{await api('/api/admin/bulk/'+a,{method:'POST'});await sync()}catch(e){return toast(e.message)}}else S.projects.forEach(p=>p.st=a==='start'?'running':'stopped');log('All Projects: '+a);toast('Done');render()};
+window.saveCfg=()=>API&&api('/api/admin/config',{method:'PUT',json:{...S.cfg,plans:S.plans}}).catch(e=>toast(e.message));
+window.act=(id,a)=>{const p=S.projects.find(x=>x.id===id);if(API)return remoteAct(p,a);
+  if(a==='delete'){if(!confirm('Delete '+p.name+'?'))return;S.projects=S.projects.filter(x=>x!==p)}
+  else if(a==='stop'){p.st='stopped';p.cpu=p.ram=0;p.up='—';p.logs.push('[stop] stopped')}
+  else{p.st='running';p.cpu=8;p.ram=64;p.up='0m';p.logs.push('[start] '+a+'ed')}
+  log(a+': '+p.name);toast(p.name+' → '+a);render()};
+window.view=id=>{S.cid=id;go('console')};
+window.setPlan=n=>{if(API)return window.open('https://t.me/ShihabxHosting','_blank');S.user.plan=n;const u=S.users.find(x=>x.e===S.user.email);if(u)u.plan=n;build();toast('Plan: '+n)};
+const AF={
+tickets:tkInit,a_tickets:tkInit,
+templates(){const el=$('#tpl');if(!API){el.innerHTML='<p class="note">This feature works when the server (run.py) is running.</p>';return}
+ api('/api/templates').then(r=>{el.innerHTML=r.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p class="note">${esc(x.desc)}</p><button class="btn w" data-t="${x.id}">Deploy</button></div>`).join('');
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{try{toast('Deploying...');await api('/api/templates/'+b.dataset.t,{method:'POST'});toast('Deployed successfully ✔');await sync();go('projects')}catch(e){toast(e.message)}})}).catch(e=>toast(e.message))},
+plan(){$('#rr').onclick=async()=>{if(!API)return toast('This works when the server (run.py) is running');try{const r=await api('/api/redeem',{method:'POST',json:{code:$('#rc1').value}});toast('Plan: '+r.plan+' (until '+r.exp+')');await sync();build()}catch(e){toast(e.message)}}},
+a_theme(){const live=()=>{const t=S.cfg.theme||{};t.ac=$('#tc1').value;t.ac2=$('#tc2').value;t.name=$('#tn1').value;t.logo=$('#tl1').value;t.r=+$('#tr1').value;S.cfg.theme=t;applyTheme(t)};
+ ['tc1','tc2','tn1','tl1','tr1'].forEach(i=>$('#'+i).oninput=live);
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.cfg.theme={...(S.cfg.theme||{}),preset:b.dataset.p,ac:'',ac2:''};applyTheme(S.cfg.theme);render()});
+ $('#ts1').onclick=()=>{saveCfg();toast('Theme saved')};$('#tx1').onclick=()=>{S.cfg.theme={};applyTheme({});saveCfg();render()}},
+a_coupons(){if(!API){$('#cb').innerHTML='<tr><td colspan=5>This works when the server (run.py) is running</td></tr>';return}
+ const load=async()=>{const r=await api('/api/admin/coupons');$('#cb').innerHTML=r.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.plan)}</td><td>${c.days}</td><td>${c.uses}</td><td><button class="btn d s" data-d="${esc(c.code)}">Delete</button></td></tr>`).join('')||'<tr><td colspan=5>No coupons yet</td></tr>';
+  $('#cb').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{await api('/api/admin/coupons/'+b.dataset.d,{method:'DELETE'});load()})};
+ $('#cn').onclick=async()=>{try{const r=await api('/api/admin/coupons',{method:'POST',json:{plan:$('#cp1').value,days:+$('#cd').value,uses:+$('#cu').value}});toast('Coupon: '+r.code);load()}catch(e){toast(e.message)}};load().catch(e=>toast(e.message))},
+upload(){const dz=$('#dz'),fi=$('#fi');let files=[];const show=()=>$('#fl').innerHTML=files.map(f=>'📄 '+esc(f.name)+' ('+(f.size/1024).toFixed(1)+' KB)').join('<br>');
+ dz.onclick=()=>fi.click();dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+ dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');files=[...e.dataTransfer.files];show()};fi.onchange=()=>{files=[...fi.files];show()};
+ $('#dp').onclick=async()=>{if(API){if(!files.length)return toast('Choose a file first');const fd=new FormData();files.forEach(f=>fd.append('files',f));fd.append('name',$('#pn').value||files[0].name.replace(/\.\w+$/,''));fd.append('pyver',$('#pv').value);fd.append('cmd',$('#sc').value);fd.append('auto',$('#ar').checked);
+  try{toast('Uploading...');await api('/api/projects',{method:'POST',body:fd});toast('Deployed successfully ✔');await sync();return go('projects')}catch(e){return toast(e.message)}}
+  const pl=S.plans.find(p=>p.n===S.user.plan)||S.plans[2];
+  if(!files.length)return toast('Choose a file first');if(my().length>=pl.pj)return toast('Project limit reached, please upgrade your plan');
+  if(files.some(f=>f.size>S.cfg.maxmb*1048576))return toast('File exceeds the size limit');
+  const f=files.find(x=>x.name.endsWith('.py'))||files[0];
+  S.projects.push({id:Date.now(),name:$('#pn').value||f.name.replace(/\.\w+$/,''),file:f.name,st:'running',cpu:5,ram:50,up:'0m',owner:S.user.email,py:$('#pv').value,auto:$('#ar').checked,logs:['[deploy] '+f.name,'[ok] running']});
+  log('Deploy: '+f.name);toast('Deployed successfully ✔');go('projects')}},
+console(){const sel=$('#cs'),co=$('#co');if(S.cid)sel.value=S.cid;const draw=async()=>{const p=S.projects.find(x=>x.id==sel.value);if(p&&API){try{p.logs=(await api('/api/projects/'+p.id+'/logs')).split('\n').concat(p.x||[])}catch(e){}}co.textContent=p?p.logs.join('\n'):'No projects yet';co.scrollTop=1e9};draw();
+ if(API){clearInterval(window._lt);window._lt=setInterval(()=>S.page==='console'?draw():clearInterval(window._lt),3000)}sel.onchange=draw;
+ $('#cc').onclick=()=>{const p=S.projects.find(x=>x.id==sel.value);if(p){p.logs=[];draw()}};
+ $('#cr').onclick=async()=>{const p=S.projects.find(x=>x.id==sel.value);if(p&&$('#ci').value){if(API){const c=$('#ci').value;$('#ci').value='';try{const r=await api('/api/projects/'+p.id+'/exec',{method:'POST',json:{cmd:c}});(p.x=p.x||[]).push('$ '+c,r.out)}catch(e){(p.x=p.x||[]).push('$ '+c,'[error] '+e.message)}return draw()}p.logs.push('$ '+$('#ci').value,'[ok] Done');$('#ci').value='';draw()}}},
+editor(){const sel=$('#es'),ed=$('#ed');
+ const load=async()=>{if(API&&sel.value){try{ed.value=await api('/api/projects/'+sel.value+'/file')}catch(e){toast(e.message)}}};load();sel.onchange=load;
+ const save=async r=>{if(API){try{await api('/api/projects/'+sel.value+'/file',{method:'PUT',json:{content:ed.value}});if(r)await api('/api/projects/'+sel.value+'/restart',{method:'POST'});toast('Saved')}catch(e){toast(e.message)}}else toast('File saved')};
+ $('#sv').onclick=()=>save(false);$('#sr').onclick=()=>save(true)},
+env(){$('#ea').onclick=async()=>{const k=$('#ek').value.trim();if(!k)return;if(API){try{await api('/api/env',{method:'PUT',json:{k,v:$('#ev').value}});await sync();toast('Saved — restart the project to apply')}catch(e){toast(e.message)}return render()}S.env.push({k,v:'••••••••'});render()}},
+github(){const c=$('#gc');if(c)c.onclick=async()=>{const r=$('#gr').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r))return toast('Use the owner/name format');if(API){try{toast('Cloning...');await api('/api/github/deploy',{method:'POST',json:{repo:r,branch:$('#gb').value}});toast('GitHub deploy complete ✔');await sync();return go('projects')}catch(e){return toast(e.message)}}S.gh={repo:r,br:$('#gb').value};log('GitHub connected: '+r);render()};
+ const d=$('#gd');if(d){d.onclick=()=>toast('Deploy started');$('#gx').onclick=()=>{S.gh=null;render()}}},
+settings(){$('#ss').onclick=()=>{S.user.name=$('#sn').value||S.user.name;build();toast('Saved')}},
+a_users(){const draw=()=>{const q=($('#uq').value||'').toLowerCase();$('#ub').innerHTML=S.users.filter(u=>u.e.includes(q)||u.n.toLowerCase().includes(q)).map(u=>`<tr><td>${esc(u.n)}<div class="note" style="margin:0">${esc(u.e)}</div></td><td><select data-e="${esc(u.e)}" class="pl">${S.plans.map(p=>`<option ${p.n===u.plan?'selected':''}>${p.n}</option>`).join('')}</select></td><td>${u.role}</td><td>${u.ban?'<span class="badge er">Banned</span>':'<span class="badge ok">Active</span>'}</td><td class="row"><button class="btn s ${u.ban?'':'d'}" data-b="${esc(u.e)}">${u.ban?'Unban':'Ban'}</button><button class="btn g s" data-x="${esc(u.e)}">Delete</button></td></tr>`).join('');
+  document.querySelectorAll('.pl').forEach(s=>s.onchange=()=>{if(API)api('/api/admin/users',{method:'PATCH',json:{email:s.dataset.e,plan:s.value}}).catch(e=>toast(e.message));S.users.find(u=>u.e===s.dataset.e).plan=s.value;log('Plan changed: '+s.dataset.e);toast('Updated')});
+  document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const u=S.users.find(x=>x.e===b.dataset.b);u.ban=!u.ban;if(API)api('/api/admin/users',{method:'PATCH',json:{email:u.e,ban:u.ban}}).catch(e=>toast(e.message));log((u.ban?'Ban: ':'Unban: ')+u.e);draw()});
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Delete this user?')){if(API)api('/api/admin/users?email='+encodeURIComponent(b.dataset.x),{method:'DELETE'}).catch(e=>toast(e.message));S.users=S.users.filter(x=>x.e!==b.dataset.x);log('User deleted: '+b.dataset.x);draw()}})};draw();$('#uq').oninput=draw},
+a_plans(){$('#sp').onclick=()=>{document.querySelectorAll('[data-f]').forEach(i=>{const p=S.plans[i.dataset.i],f=i.dataset.f;p[f]=f==='pr'?i.value:+i.value});saveCfg();log('Plans updated');toast('Saved')}},
+a_ann(){$('#ap2').onclick=()=>{S.cfg.ann=$('#an2').value;saveCfg();log('Announcement published');render();toast('Published')};$('#ax').onclick=()=>{S.cfg.ann='';saveCfg();render()}},
+a_cfg(){$('#sc2').onclick=()=>{document.querySelectorAll('[data-c]').forEach(i=>S.cfg[i.dataset.c]=i.checked);S.cfg.maxmb=+$('#mx').value||25;saveCfg();log('Site settings updated');toast('Saved')}}
+};
+setInterval(()=>{if(S.user&&S.page==='a_sys'){S.sys.cpu=20+Math.random()*60|0;S.sys.ram=40+Math.random()*40|0;render()}},3000);
+window.S=S;window.render=render;window.toast=toast;window.log=log;
+</script>
+</body>
+</html>
