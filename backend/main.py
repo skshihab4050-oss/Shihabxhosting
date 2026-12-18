@@ -1,4 +1,5 @@
 """SHIHAB X HOSTING — backend (FastAPI + Docker + Firebase Auth + SQLite)"""
+from collections import deque
 import io, json, os, re, secrets, shutil, sqlite3, subprocess, threading, time, zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -32,9 +33,12 @@ CREATE TABLE IF NOT EXISTS config(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS coupons(code TEXT PRIMARY KEY, plan TEXT, days INTEGER, uses INTEGER);
 CREATE TABLE IF NOT EXISTS tickets(id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT, subject TEXT, status TEXT, created TEXT);
 CREATE TABLE IF NOT EXISTS msgs(ticket INTEGER, who TEXT, body TEXT, ts TEXT);
+CREATE TABLE IF NOT EXISTS popups(id INTEGER PRIMARY KEY AUTOINCREMENT, dest TEXT, body TEXT, ts TEXT);
+CREATE TABLE IF NOT EXISTS chat(id INTEGER PRIMARY KEY AUTOINCREMENT, usr TEXT, who TEXT, body TEXT, ts TEXT, seen INTEGER DEFAULT 0);
 """)
-try: db.execute("ALTER TABLE users ADD COLUMN exp TEXT")
-except sqlite3.OperationalError: pass
+for _c in ("exp TEXT", "lim INTEGER", "susp INTEGER DEFAULT 0"):
+    try: db.execute("ALTER TABLE users ADD COLUMN " + _c)
+    except sqlite3.OperationalError: pass
 
 def now(): return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
 def q(sql, *a):
@@ -95,6 +99,7 @@ def start(p, owner):
         raise HTTPException(500, f"Could not start: {e}")
 
 STATS = {}
+HIST = {}
 def stats_loop():
     while True:
         try:
@@ -104,7 +109,8 @@ def stats_loop():
                     cd = s["cpu_stats"]["cpu_usage"]["total_usage"] - s["precpu_stats"]["cpu_usage"]["total_usage"]
                     sd = s["cpu_stats"].get("system_cpu_usage", 0) - s["precpu_stats"].get("system_cpu_usage", 0)
                     cpu = round(cd / sd * s["cpu_stats"].get("online_cpus", 1) * 100) if sd > 0 else 0
-                    STATS[c.name] = (cpu, round(s["memory_stats"].get("usage", 0) / 1048576))
+                    ram = round(s["memory_stats"].get("usage", 0) / 1048576)
+                    STATS[c.name] = (cpu, ram); HIST.setdefault(c.name, deque(maxlen=60)).append([cpu, ram])
                 except Exception: pass
         except Exception: pass
         time.sleep(10)
@@ -120,7 +126,7 @@ def view(p):
         sec = int((datetime.now(timezone.utc) - s).total_seconds())
         up = f"{sec // 86400}d {sec % 86400 // 3600}h" if sec >= 86400 else f"{sec // 3600}h {sec % 3600 // 60}m"
     return {"id": p["id"], "name": p["name"], "file": p["file"], "st": "running" if running else "stopped",
-            "cpu": cpu, "ram": ram, "up": up, "owner": p["owner"], "py": p["pyver"], "auto": bool(p["auto"])}
+            "cpu": cpu, "ram": ram, "up": up, "owner": p["owner"], "py": p["pyver"], "auto": bool(p["auto"]), "cmd": p["cmd"]}
 
 # ---------------- auth ----------------
 def user(authorization: str = Header(None)):
@@ -148,6 +154,7 @@ def admin(u=Depends(user)):
 
 def writable(u=Depends(user)):
     if cfg()["maint"] and u["role"] != "admin": raise HTTPException(503, "The site is under maintenance")
+    if u.get("susp") and u["role"] != "admin": raise HTTPException(403, "Your account is suspended")
     return u
 
 def own(pid, u):
@@ -183,9 +190,9 @@ def find_main(d):
     return pref.relative_to(d).as_posix()
 
 def new_project(u, name, pyver, cmd, auto, fill):
-    plan = plan_of(u["email"])
-    if u["role"] != "admin" and q("SELECT COUNT(*) n FROM projects WHERE owner=?", u["email"])[0]["n"] >= plan["pj"]:
-        raise HTTPException(403, "Project limit reached, please upgrade your plan")
+    lim = u.get("lim")  # None = unlimited
+    if u["role"] != "admin" and lim is not None and q("SELECT COUNT(*) n FROM projects WHERE owner=?", u["email"])[0]["n"] >= lim:
+        raise HTTPException(403, f"Your project limit ({lim}) is reached. Contact support to increase it.")
     if pyver not in PYVERS: raise HTTPException(400, "Python version is invalid")
     name = re.sub(r"[^\w.-]", "-", name)[:40] or "project"
     pid = x("INSERT INTO projects(owner,name,file,cmd,pyver,auto,created) VALUES(?,?,?,?,?,?,?)",
@@ -214,7 +221,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], a
 def health(): return {"ok": True}
 
 @app.get("/api/me")
-def me(u=Depends(user)): return {"email": u["email"], "name": u["name"], "plan": u["plan"], "role": u["role"]}
+def me(u=Depends(user)): return {"email": u["email"], "name": u["name"], "plan": u["plan"], "role": u["role"], "lim": u.get("lim"), "susp": bool(u.get("susp"))}
 
 @app.get("/api/config")
 def public_config(): return cfg()
@@ -325,12 +332,14 @@ def env_del(k: str, u=Depends(writable)):
 @app.get("/api/admin/users")
 def a_users(_=Depends(admin)):
     return [{"e": r["email"], "n": r["name"], "plan": r["plan"], "role": "admin" if r["email"] in ADMINS else "user",
-             "ban": bool(r["banned"]), "j": r["joined"]} for r in q("SELECT * FROM users ORDER BY joined DESC")]
+             "ban": bool(r["banned"]), "j": r["joined"], "lim": r["lim"], "susp": bool(r["susp"])} for r in q("SELECT * FROM users ORDER BY joined DESC")]
 
 class UserPatch(BaseModel):
     email: str
     plan: str | None = None
     ban: bool | None = None
+    lim: int | None = None   # -1 = unlimited
+    susp: bool | None = None
 
 @app.patch("/api/admin/users")
 def a_patch(b: UserPatch, a=Depends(admin)):
@@ -344,6 +353,14 @@ def a_patch(b: UserPatch, a=Depends(admin)):
         if b.ban:
             for r in q("SELECT id FROM projects WHERE owner=?", email): halt(r["id"])
         audit(f"{a['email']}: {'Ban' if b.ban else 'Unban'} {email}")
+    if b.lim is not None:
+        x("UPDATE users SET lim=? WHERE email=?", None if b.lim < 0 else b.lim, email); audit(f"{a['email']}: project limit {email} = {'unlimited' if b.lim < 0 else b.lim}")
+    if b.susp is not None:
+        if email in ADMINS: raise HTTPException(400, "The admin cannot be suspended")
+        x("UPDATE users SET susp=? WHERE email=?", int(b.susp), email)
+        if b.susp:
+            for r in q("SELECT id FROM projects WHERE owner=?", email): halt(r["id"])
+        audit(f"{a['email']}: {'suspend' if b.susp else 'unsuspend'} {email}")
     return {"ok": True}
 
 @app.delete("/api/admin/users")
@@ -516,6 +533,125 @@ def tpl_use(tid: str, u=Depends(writable)):
         (d / "main.py").write_text(TPL[tid][3])
         if TPL[tid][2]: (d / "requirements.txt").write_text(TPL[tid][2])
     return view(new_project(u, tid, "3.12", "python main.py", True, fill))
+
+# ---------------- project control panel ----------------
+def safe(p, path):
+    base = pdir(p["id"]).resolve(); f = (base / (path or p["file"])).resolve()
+    if f != base and base not in f.parents: raise HTTPException(400, "Invalid file path")
+    return f
+
+class ProjPatch(BaseModel):
+    name: str | None = None
+    cmd: str | None = None
+    pyver: str | None = None
+    auto: bool | None = None
+
+@app.patch("/api/projects/{pid}")
+def p_patch(pid: int, b: ProjPatch, u=Depends(writable)):
+    p = own(pid, u)
+    if b.name is not None: x("UPDATE projects SET name=? WHERE id=?", re.sub(r"[^\w.-]", "-", b.name)[:40] or p["name"], pid)
+    if b.cmd is not None and b.cmd.strip(): x("UPDATE projects SET cmd=? WHERE id=?", b.cmd.strip()[:300], pid)
+    if b.pyver is not None:
+        if b.pyver not in PYVERS: raise HTTPException(400, "Python version is invalid")
+        x("UPDATE projects SET pyver=? WHERE id=?", b.pyver, pid)
+    if b.auto is not None: x("UPDATE projects SET auto=? WHERE id=?", int(b.auto), pid)
+    return view(dict(q("SELECT * FROM projects WHERE id=?", pid)[0]))
+
+@app.get("/api/projects/{pid}/files")
+def p_files(pid: int, u=Depends(user)):
+    own(pid, u); base = pdir(pid); out = []
+    for f in sorted(base.rglob("*")):
+        rel = f.relative_to(base)
+        if f.is_file() and not any(s in (".git", "__pycache__", "node_modules") for s in rel.parts):
+            out.append({"path": rel.as_posix(), "size": f.stat().st_size})
+        if len(out) >= 500: break
+    return out
+
+@app.get("/api/projects/{pid}/fs", response_class=PlainTextResponse)
+def fs_get(pid: int, path: str = "", u=Depends(user)):
+    f = safe(own(pid, u), path)
+    if not f.is_file(): raise HTTPException(404, "File not found")
+    if f.stat().st_size > 1_000_000: raise HTTPException(413, "File is too large to edit")
+    return f.read_text(errors="replace")
+
+@app.put("/api/projects/{pid}/fs")
+def fs_put(pid: int, b: Content, path: str = "", u=Depends(writable)):
+    if len(b.content) > 1_000_000: raise HTTPException(413, "File is too large")
+    f = safe(own(pid, u), path); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(b.content); return {"ok": True}
+
+@app.delete("/api/projects/{pid}/fs")
+def fs_del(pid: int, path: str, u=Depends(writable)):
+    f = safe(own(pid, u), path)
+    if f.is_file(): f.unlink()
+    return {"ok": True}
+
+@app.post("/api/upload/{pid}")
+async def p_upload(pid: int, files: list[UploadFile] = File(...), u=Depends(writable)):
+    own(pid, u); d = pdir(pid); limit = cfg()["maxmb"] * 1048576
+    for f in files:
+        data = await f.read(limit + 1)
+        if len(data) > limit: raise HTTPException(413, "File exceeds the size limit")
+        name = Path(f.filename or "file").name
+        if name.lower().endswith(".zip"): unzip(data, d, limit)
+        else: (d / name).write_bytes(data)
+    return {"ok": True}
+
+@app.get("/api/projects/{pid}/stats")
+def p_stats(pid: int, u=Depends(user)):
+    own(pid, u); return list(HIST.get(cname(pid), []))
+
+@app.get("/api/projects/{pid}/backup")
+def p_backup(pid: int, u=Depends(user)):
+    p = own(pid, u); buf = io.BytesIO(); base = pdir(pid)
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in base.rglob("*"):
+            if f.is_file() and ".git" not in f.parts: z.write(f, f.relative_to(base).as_posix())
+    return Response(buf.getvalue(), media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{p["name"]}.zip"'})
+
+# ---------------- admin popups & live chat ----------------
+class PopupIn(BaseModel):
+    body: str
+    to: str = "*"
+
+@app.post("/api/admin/popup")
+def popup_send(b: PopupIn, a=Depends(admin)):
+    if not b.body.strip(): raise HTTPException(400, "Write a message")
+    x("INSERT INTO popups(dest,body,ts) VALUES(?,?,?)", "*" if b.to == "*" else b.to.lower(), b.body.strip()[:1000], now())
+    audit(f"{a['email']}: popup to {b.to}"); return {"ok": True}
+
+@app.get("/api/popups")
+def popups(after: int = -1, u=Depends(user)):
+    if after < 0: return {"last": q("SELECT MAX(id) m FROM popups")[0]["m"] or 0, "items": []}
+    rows = q("SELECT * FROM popups WHERE id>? AND (dest='*' OR dest=?) ORDER BY id LIMIT 20", after, u["email"])
+    return {"last": max([r["id"] for r in rows], default=after), "items": [{"id": r["id"], "body": r["body"], "ts": r["ts"]} for r in rows]}
+
+class ChatIn(BaseModel):
+    body: str
+    email: str = ""
+
+@app.get("/api/chat")
+def chat_get(after: int = 0, u=Depends(user)):
+    return [dict(r) for r in q("SELECT id,who,body,ts FROM chat WHERE usr=? AND id>? ORDER BY id LIMIT 200", u["email"], after)]
+
+@app.post("/api/chat")
+def chat_post(b: ChatIn, u=Depends(user)):
+    if not b.body.strip(): raise HTTPException(400, "Write a message")
+    x("INSERT INTO chat(usr,who,body,ts,seen) VALUES(?,?,?,?,0)", u["email"], "user", b.body.strip()[:1000], now()); return {"ok": True}
+
+@app.get("/api/admin/chats")
+def chats(_=Depends(admin)):
+    return [dict(r) for r in q("SELECT usr, MAX(id) AS last, body, SUM(CASE WHEN who='user' AND seen=0 THEN 1 ELSE 0 END) AS unread FROM chat GROUP BY usr ORDER BY last DESC")]
+
+@app.get("/api/admin/chat")
+def chat_admin_get(email: str, after: int = 0, _=Depends(admin)):
+    email = email.lower()
+    rows = [dict(r) for r in q("SELECT id,who,body,ts FROM chat WHERE usr=? AND id>? ORDER BY id LIMIT 200", email, after)]
+    x("UPDATE chat SET seen=1 WHERE usr=? AND who='user'", email); return rows
+
+@app.post("/api/admin/chat")
+def chat_admin_post(b: ChatIn, _=Depends(admin)):
+    if not b.body.strip() or not b.email: raise HTTPException(400, "Write a message")
+    x("INSERT INTO chat(usr,who,body,ts,seen) VALUES(?,?,?,?,1)", b.email.lower(), "admin", b.body.strip()[:1000], now()); return {"ok": True}
 
 FRONT = os.getenv("FRONTEND_DIR")
 if FRONT and Path(FRONT).exists():
