@@ -5,7 +5,7 @@ from pathlib import Path
 
 # ╔══════════════════════════ CONFIG (edit here) ═══════════════════════════╗
 # Firebase Console -> Project settings -> Your apps -> Web app
-FIREBASE_URL = "https://adminpanel-a1bfa-default-rtdb.asia-southeast1.firebasedatabase.app"            # Firebase URL, e.g. "https://my-project.firebaseapp.com"
+FIREBASE_URL = "https://adminpanel-a1bfa.firebaseapp.com"   # Firebase URL
 FIREBASE_API_KEY = "AIzaSyBfYgXyw9GhrTHnrAiU7a3-vpgw3pWzkWc"
 FIREBASE_PROJECT_ID = "adminpanel-a1bfa"
 FIREBASE_APP_ID = "1:954215416674:web:1f6177c9dc121582ede23b"

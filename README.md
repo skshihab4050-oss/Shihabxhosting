@@ -7,6 +7,7 @@ Support: https://t.me/ShihabxHosting
 SHIHAB-X-HOSTING/
 ├─ run.py                 <- RUN FILE (Firebase URL and admin login go here)
 ├─ frontend/index.html    <- website (one login page, user panel and admin panel)
+├─ frontend/shihab.png    <- LOGO — replace this file with your own logo (keep the name shihab.png)
 ├─ backend/main.py        <- server API
 ├─ backend/requirements.txt, backend/Dockerfile
 ├─ docker-compose.yml, Caddyfile, .env.example   (optional Docker + HTTPS setup)
@@ -16,7 +17,7 @@ SHIHAB-X-HOSTING/
 ## Quick start
 1. Firebase Console -> Authentication -> Sign-in method: enable **Email/Password, Google, GitHub**. Add your domain/IP under Authorized domains.
 2. Project settings -> Service accounts -> **Generate new private key**. Save it as `firebase-service-account.json` next to `run.py`.
-3. Open `run.py` and fill in `FIREBASE_URL`, `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`. Admin email/password are already set.
+3. Your Firebase web config is already set in `run.py`. Admin email/password are set too. You only need to add `firebase-service-account.json`.
 4. Install Docker on the server (`curl -fsSL https://get.docker.com | sh`), then run:
 ```bash
 python3 run.py
@@ -26,6 +27,9 @@ python3 run.py
 For a domain with HTTPS use `docker compose up -d --build` (see `.env.example`) or put Nginx/Caddy in front.
 
 ## Features
+- Project Control Panel: after every upload/deploy it opens automatically with a live terminal (auto-scroll, error highlighting, command box, download logs), file manager + editor, settings (name, start command, Python version, auto-restart), pip installer, CPU/RAM graphs, start/stop/restart, backup (zip) and delete
+- Unlimited projects for every user by default; the admin can set a project limit per user, suspend, ban or delete users
+- Admin popup messages (to everyone or one user) and live chat with users
 - Theme Studio (admin): 6 presets, custom colors, site name/logo, corner roundness — applies to every user instantly
 - Coupon Manager: create coupon codes; users redeem them for a plan for N days, then the plan reverts to Free automatically
 - Support tickets: users open tickets, admins reply from the Ticket Inbox
