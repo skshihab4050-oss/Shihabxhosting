@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="shihab.png">
 <title>SHIHAB X HOSTING — Python Hosting</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
@@ -99,40 +100,80 @@ tr:hover td{background:rgba(255,255,255,.025)}
 .fab{position:fixed;left:16px;bottom:16px;z-index:8;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2aabee,#229ed9);box-shadow:0 8px 24px -6px #229ed9;text-decoration:none;font-size:22px}
 input[type=color]{height:42px;padding:4px;cursor:pointer}input[type=range]{padding:0}
 #cp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:start center;padding-top:14vh;z-index:20}#cp .card{width:min(520px,92vw)}
+#auth{display:block;min-height:100vh;position:relative;overflow:hidden;grid-template-columns:none}
+.logoimg{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:fl 10s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:460px;height:460px;background:var(--ac);right:-120px;top:-120px}.o2{width:380px;height:380px;background:var(--ac2);left:-120px;bottom:-100px;opacity:.2}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 70%)}
+.ah{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);background:color-mix(in srgb,var(--p1) 60%,transparent)}.ah .brand{font-size:20px;padding:0}
+.am{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;max-width:1180px;margin:0 auto;padding:44px 32px 24px;min-height:calc(100vh - 130px)}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--ac) 18%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.wm{font:700 clamp(36px,6vw,64px)/1.05 Sora,sans-serif;letter-spacing:-1px;margin:16px 0;background:linear-gradient(90deg,#fff 20%,var(--ac) 65%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:17px;line-height:1.7;max-width:540px}.al .term{max-width:540px}
+.s3{display:flex;gap:34px;margin-top:28px}.s3 b{display:block;font:700 26px Sora,sans-serif}.s3 span{color:var(--mu);font-size:13px}
+.am .fbox{max-width:440px;width:100%;justify-self:center;padding:30px}.fh{text-align:center;margin-bottom:6px}.fh .logoimg,.fh .logo{width:62px;height:62px;margin:0 auto 12px;font-size:22px}
+.af{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:13px;padding:14px}.af a{color:var(--ac2)}
+@media(max-width:900px){.am{grid-template-columns:1fr;gap:28px;padding:26px 18px}.ah{padding:14px 18px}.s3{gap:22px}}
+@media(min-width:861px){#app{grid-template-columns:260px 1fr}main{padding:30px 40px 80px;max-width:1500px}}
+.top h2{font-size:28px}.nav button{padding:12px 14px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.stat{padding:22px;position:relative;overflow:hidden}.stat:before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2));opacity:.85}
+.stat .ic{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.grid>.stat:nth-child(2) .ic{background:color-mix(in srgb,var(--ok) 18%,transparent)}.grid>.stat:nth-child(3) .ic{background:color-mix(in srgb,var(--ac2) 20%,transparent)}.grid>.stat:nth-child(4) .ic{background:color-mix(in srgb,var(--er) 14%,transparent)}
+.stat .v{font-size:34px}.card h3{font:600 18px Sora,sans-serif}.welcome.big{padding:30px}.welcome h3{font-size:24px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pc{padding:22px}.pc:hover{transform:translateY(-3px);border-color:var(--ac)}
+.cph{padding:24px;margin-bottom:18px}.cph>.row{justify-content:space-between}
+.term2{background:#07060f;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--p2);border-bottom:1px solid var(--line)}
+.dots{display:inline-flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tt{color:var(--mu);font:13px 'JetBrains Mono',monospace}.chk{display:flex;gap:6px;align-items:center;font-size:13px;margin:0;color:var(--mu)}.chk input{width:auto}
+.console.big{height:420px;border:0;border-radius:0}.console .le{color:#ff8a98}.console .lw{color:#ffd37a}
+.tin{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:#0a0916}.tin span{color:var(--ok);font-family:'JetBrains Mono',monospace}.tin input{flex:1;background:transparent;border:0}
+.spk{width:100%;height:36px;margin-top:8px}
+.chat{padding:0;overflow:hidden}.chead{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600}.cbody{height:420px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:75%;padding:10px 14px;border-radius:14px;background:var(--p2);word-break:break-word}.bub small{display:block;color:var(--mu);font-size:11px;margin-top:4px}.bub.me{align-self:flex-end;background:color-mix(in srgb,var(--ac) 35%,var(--p2))}
+.pu{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;backdrop-filter:blur(4px)}.pu .card{width:min(440px,90vw);text-align:center;padding:28px}.puh{font:600 18px Sora,sans-serif;margin-bottom:12px}
+@media(max-width:700px){.two[style*="260px"]{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important}}
 </style>
 </head>
 <body>
 
 <section id="auth">
-  <div class="hero">
-    <div class="brand"><span class="logo" data-l>SX</span><span data-n>SHIHAB X HOSTING</span></div>
-    <div>
-      <h1>Your Python code, always online.</h1>
-      <div class="term">$ shx deploy bot.py<br><b>✔ Uploaded</b> bot.py (4.2 KB)<br><b>✔ Installed</b> requirements.txt<br><b>● Running</b> uptime 99.9%</div><div class="chips"><span>⚡ Instant deploy</span><span>🔒 Isolated containers</span><span>🐙 GitHub Deploy</span><span>📟 Live Console</span></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="grid-bg"></div>
+  <header class="ah"><div class="brand"><img class="logoimg" src="shihab.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo" data-l style="display:none">SX</span><span data-n>SHIHAB X HOSTING</span></div><a class="btn g s" style="text-decoration:none" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support</a></header>
+  <div class="am">
+    <div class="al">
+      <div class="pill">⚡ Premium Python Hosting</div>
+      <h1 class="wm">SHIHAB X HOSTING</h1>
+      <p class="sub">Deploy bots, APIs and scripts in seconds. Live terminal, file manager, GitHub deploy and full control — all from one beautiful dashboard.</p>
+      <div class="term">$ shx deploy bot.py<br><b>✔ Uploaded</b> bot.py (4.2 KB)<br><b>✔ Installed</b> requirements.txt<br><b>● Running</b> uptime 99.9%</div>
+      <div class="chips"><span>⚡ Instant deploy</span><span>🔒 Isolated containers</span><span>🐙 GitHub deploy</span><span>📟 Live terminal</span><span>📁 File manager</span></div>
+      <div class="s3"><div><b>99.9%</b><span>Uptime</span></div><div><b>24/7</b><span>Support</span></div><div><b>∞</b><span>Projects</span></div></div>
     </div>
-    <div><div class="note" style="margin:0 0 12px">Bots, APIs, scripts — host every kind of .py file.</div><a class="btn g s" style="text-decoration:none" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support</a></div>
+    <div class="fbox card">
+      <div class="fh"><img class="logoimg" src="shihab.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo" data-l style="display:none">SX</span><h2 id="at">Welcome back</h2><p class="note" style="margin:4px 0 0">Sign in to your dashboard</p></div>
+      <div class="tabs"><button class="on" data-m="in">Login</button><button data-m="up">Sign up</button></div>
+      <button class="btn g w" id="gG">Continue with Google</button>
+      <div style="height:8px"></div>
+      <button class="btn g w" id="gH">Continue with GitHub</button>
+      <div class="sep">or continue with email</div>
+      <form id="af">
+        <div id="nm" class="hide"><label>Name</label><input id="an" placeholder="Your name"></div>
+        <label>Email</label><input id="ae" type="email" required placeholder="you@gmail.com">
+        <label>Password</label><input id="ap" type="password" required minlength="6" placeholder="At least 6 characters">
+        <div style="height:16px"></div>
+        <button class="btn w" id="sb">Log in</button>
+      </form>
+      <p class="note" id="fm"></p>
+      <a class="btn g s w" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support — Telegram Channel</a>
+    </div>
   </div>
-  <div class="formw"><div class="fbox card">
-    <h2 id="at">Welcome</h2>
-    <div class="tabs"><button class="on" data-m="in">Login</button><button data-m="up">Sign up</button></div>
-    <button class="btn g w" id="gG">Continue with Google</button>
-    <div style="height:8px"></div>
-    <button class="btn g w" id="gH">Continue with GitHub</button>
-    <div class="sep">or continue with email</div>
-    <form id="af">
-      <div id="nm" class="hide"><label>Name</label><input id="an" placeholder="Your name"></div>
-      <label>Email</label><input id="ae" type="email" required placeholder="you@gmail.com">
-      <label>Password</label><input id="ap" type="password" required minlength="6" placeholder="At least 6 characters">
-      <div style="height:16px"></div>
-      <button class="btn w" id="sb">Log in</button>
-    </form>
-    <p class="note" id="fm"></p><a class="btn g s w" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">💬 Support — Telegram Channel</a>
-  </div></div>
+  <footer class="af">© SHIHAB X HOSTING · <a href="https://t.me/ShihabxHosting" target="_blank" rel="noopener">Telegram</a></footer>
 </section>
 
 <div id="app" class="hide">
-  <aside id="sd"><div class="brand"><span class="logo" data-l>SX</span><span data-n>SHIHAB X HOSTING</span></div><nav class="nav" id="nv"></nav></aside>
+  <aside id="sd"><div class="brand"><img class="logoimg" src="shihab.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo" data-l style="display:none">SX</span><span data-n>SHIHAB X HOSTING</span></div><nav class="nav" id="nv"></nav></aside>
   <main>
     <div class="top">
       <div class="row"><button class="btn g s mb" id="mn">☰</button><h2 id="pt"></h2></div>
@@ -151,7 +192,7 @@ input[type=color]{height:42px;padding:4px;cursor:pointer}input[type=range]{paddi
    Firebase Console → Project settings → Your apps → Web app and paste it here.
    Leave empty to run in demo mode. Put the admin email in ADMIN_EMAILS. */
 const CFG=window.SHX_CONFIG||{};
-const FIREBASE_CONFIG = CFG.firebase||{ apiKey:"", authDomain:"", projectId:"", appId:"" };
+const FIREBASE_CONFIG = CFG.firebase||{ apiKey:"AIzaSyBfYgXyw9GhrTHnrAiU7a3-vpgw3pWzkWc", authDomain:"adminpanel-a1bfa.firebaseapp.com", projectId:"adminpanel-a1bfa", appId:"1:954215416674:web:1f6177c9dc121582ede23b" };
 const ADMIN_EMAILS = CFG.adminEmails||["shihabxhosting@gmail.com"];
 const API_URL = CFG.serverMode?location.origin:""; // set automatically when served by run.py; empty = demo mode
 /* ======================================== */
@@ -163,7 +204,7 @@ async function api(path,opt={}){const h={...(opt.headers||{})};if(live&&fb.auth&
  if(opt.json){h['Content-Type']='application/json';opt.body=JSON.stringify(opt.json)}
  const r=await fetch(API+path,{...opt,headers:h});if(!r.ok){let m=r.statusText;try{m=(await r.json()).detail||m}catch{}throw new Error(m)}
  return (r.headers.get('content-type')||'').includes('json')?r.json():r.text()}
-async function sync(){if(!API)return;try{const me=await api('/api/me');S.user.role=me.role;S.user.plan=me.plan;
+async function sync(){if(!API)return;try{const me=await api('/api/me');S.user.role=me.role;S.user.plan=me.plan;S.user.lim=me.lim;S.user.susp=me.susp;
  const c=await api('/api/config');S.plans=c.plans;delete c.plans;S.cfg=c;applyTheme(c.theme);
  S.projects=(await api('/api/projects')).map(p=>({...p,logs:[]}));S.env=await api('/api/env');
  if(me.role==='admin'){S.users=await api('/api/admin/users');S.sys=await api('/api/admin/system');S.audit=await api('/api/admin/audit')}}catch(e){toast(e.message)}}
@@ -219,7 +260,7 @@ function enter(email,name){
   const rec=S.users.find(u=>u.e===email);
   if(rec&&rec.ban)return toast('This account has been banned');
   S.user={email,name:name||email.split('@')[0],role,plan:rec?rec.plan:'Ultra'};
-  $('#auth').classList.add('hide');$('#app').classList.remove('hide');if(API){S.projects=[];S.users=[];S.env=[]}S.page=isA()?'a_over':'overview';build();sync().then(()=>{if(!isA()&&S.page.startsWith('a_'))S.page='overview';if(isA()&&!S.page.startsWith('a_'))S.page='a_over';build()});
+  $('#auth').classList.add('hide');$('#app').classList.remove('hide');if(API){S.projects=[];S.users=[];S.env=[]}S.page=isA()?'a_over':'overview';build();sync().then(()=>{if(!isA()&&S.page.startsWith('a_'))S.page='overview';if(isA()&&!S.page.startsWith('a_'))S.page='a_over';startPoll();build()});
 }
 async function initFb(){
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -236,12 +277,12 @@ $('#gG').onclick=()=>social('g');$('#gH').onclick=()=>social('h');
 $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value;
   if(!live)return enter(em,$('#an').value.trim());
   try{mode==='in'?await fb.au.signInWithEmailAndPassword(fb.auth,em,pw):await fb.au.createUserWithEmailAndPassword(fb.auth,em,pw)}catch(x){toast(x.message)}};
-$('#lo').onclick=async()=>{if(live)await fb.au.signOut(fb.auth);S.user=null;$('#app').classList.add('hide');$('#auth').classList.remove('hide')};
+$('#lo').onclick=async()=>{if(live)await fb.au.signOut(fb.auth);clearInterval(window._pp);window._pp=0;S.user=null;$('#app').classList.add('hide');$('#auth').classList.remove('hide')};
 $('#mn').onclick=()=>$('#sd').classList.toggle('open');
 
 /* ---------- navigation ---------- */
-const UN=[['overview','🏠 Dashboard'],['projects','📦 My Projects'],['upload','⬆️ Upload Files'],['editor','📝 Code Editor'],['console','🖥️ Live Console'],['env','🔐 Environment'],['github','🐙 GitHub'],['templates','🧩 Templates'],['tickets','🎫 Support Tickets'],['plan','💎 Plans & Coupons'],['settings','⚙️ Settings']];
-const AN=[['a_over','📊 Admin Overview'],['a_users','👥 User Management'],['a_proj','🗂️ All Projects'],['a_plans','💳 Plans & Pricing'],['a_sys','🧠 Server Monitor'],['a_ann','📢 Announcements'],['a_audit','🧾 Audit Log'],['a_theme','🎨 Theme Studio'],['a_coupons','🏷️ Coupon Manager'],['a_tickets','📨 Ticket Inbox'],['a_cfg','🛠️ Site Control']];
+const UN=[['overview','🏠 Dashboard'],['projects','📦 My Projects'],['upload','⬆️ Upload Files'],['editor','📝 Code Editor'],['console','🖥️ Live Console'],['env','🔐 Environment'],['github','🐙 GitHub'],['templates','🧩 Templates'],['chat','💬 Live Chat'],['tickets','🎫 Support Tickets'],['plan','💎 Plans & Coupons'],['settings','⚙️ Settings']];
+const AN=[['a_over','📊 Admin Overview'],['a_users','👥 User Management'],['a_proj','🗂️ All Projects'],['a_plans','💳 Plans & Pricing'],['a_sys','🧠 Server Monitor'],['a_ann','📢 Announcements'],['a_audit','🧾 Audit Log'],['a_theme','🎨 Theme Studio'],['a_coupons','🏷️ Coupon Manager'],['a_chat','💬 User Chats'],['a_popup','📣 Popup Messages'],['a_tickets','📨 Ticket Inbox'],['a_cfg','🛠️ Site Control']];
 function build(){
   const u=S.user;$('#un').textContent=u.name;$('#ue').textContent=u.email;$('#uv').textContent=u.name[0].toUpperCase();
   $('#rb').textContent=isA()?'Admin':u.plan;$('#rb').className='badge '+(isA()?'pr':'ok');
@@ -251,12 +292,13 @@ function build(){
   render();
 }
 function render(){
-  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.page));
-  const all=[...UN,...AN];$('#pt').textContent=all.find(x=>x[0]===S.page)[1].replace(/^\S+\s/,'');
-  $('#pg').innerHTML=(S.cfg.ann?`<div class="card" style="border-color:var(--ac2);margin-bottom:14px">📢 ${esc(S.cfg.ann)}</div>`:'')+P[S.page]();
+  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.page==='ctrl'?'projects':S.page)));
+  const all=[...UN,...AN,['ctrl','🎛️ Control Panel']];$('#pt').textContent=all.find(x=>x[0]===S.page)[1].replace(/^\S+\s/,'');
+  $('#pg').innerHTML=(S.user.susp?'<div class="card" style="border-color:var(--er);margin-bottom:14px">⚠️ Your account is suspended. You can view projects and use Live Chat, but changes are disabled.</div>':'')+(S.cfg.ann?`<div class="card" style="border-color:var(--ac2);margin-bottom:14px">📢 ${esc(S.cfg.ann)}</div>`:'')+P[S.page]();
   const f=AF[S.page];if(f)f();
 }
-const stat=(l,v,x='')=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div>${x}</div>`;
+const ICO={'Total projects':'📦','Running projects':'🟢','RAM usage':'🧠','Plan':'💎','Total users':'👥','Paid users':'💳','Monthly revenue (estimated)':'💰','CPU':'⚡','RAM':'🧠','Disk':'💾','Uptime':'⏱️'};
+const stat=(l,v,x='')=>`<div class="card stat"><span class="ic">${ICO[l]||'✨'}</span><div class="l">${l}</div><div class="v">${v}</div>${x}</div>`;
 const meter=(v)=>`<div class="bar"><i style="width:${v}%"></i></div>`;
 const stb=s=>`<span class="badge ${s==='running'?'ok':'er'}">${s==='running'?'Running':'Stopped'}</span>`;
 
@@ -290,7 +332,7 @@ a_over(){const r=S.projects.filter(p=>p.st==='running').length;
  return `<div class="grid">${stat('Total users',S.users.length)}${stat('Total projects',S.projects.length)}${stat('Running projects',r)}${stat('Paid users',S.users.filter(u=>u.plan!=='Free').length)}${stat('Monthly revenue (estimated)','BDT '+S.users.reduce((a,u)=>a+({Pro:499,Ultra:1499}[u.plan]||0),0))}</div>
  <div class="card" style="margin-bottom:14px"><h3>Users by plan</h3>${bars(S.plans.map(p=>[p.n,S.users.filter(u=>u.plan===p.n).length]))}</div><div class="card"><h3 style="margin-bottom:8px">Recent activity</h3>${S.audit.slice(0,6).map(a=>`<div class="tog">${esc(a)}</div>`).join('')}</div>`},
 a_users(){return `<div class="card tw"><input id="uq" placeholder="Search users..." style="max-width:280px;margin-bottom:10px"><table><tr><th>User</th><th>Plan</th><th>Role</th><th>Status</th><th>Actions</th></tr><tbody id="ub"></tbody></table></div>`},
-a_proj(){return `<div class="card tw"><table><tr><th>Project</th><th>Owner</th><th>Status</th><th>RAM</th><th>Actions</th></tr>${S.projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.owner)}</td><td>${stb(p.st)}</td><td>${p.ram}MB</td><td class="row"><button class="btn s" onclick="act(${p.id},'${p.st==='running'?'stop':'start'}')">${p.st==='running'?'Force Stop':'Start'}</button><button class="btn d s" onclick="act(${p.id},'delete')">Delete</button></td></tr>`).join('')}</table></div>`},
+a_proj(){return `<div class="card tw"><table><tr><th>Project</th><th>Owner</th><th>Status</th><th>RAM</th><th>Actions</th></tr>${S.projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.owner)}</td><td>${stb(p.st)}</td><td>${p.ram}MB</td><td class="row"><button class="btn g s" onclick="openCtrl(${p.id})">Open</button><button class="btn s" onclick="act(${p.id},'${p.st==='running'?'stop':'start'}')">${p.st==='running'?'Force Stop':'Start'}</button><button class="btn d s" onclick="act(${p.id},'delete')">Delete</button></td></tr>`).join('')}</table></div>`},
 a_plans(){return `<div class="grid">${S.plans.map((p,i)=>`<div class="card"><h3>${p.n}</h3><label>Project limit</label><input type="number" value="${p.pj}" data-i="${i}" data-f="pj"><label>RAM (MB)</label><input type="number" value="${p.ram}" data-i="${i}" data-f="ram"><label>Price</label><input value="${esc(p.pr)}" data-i="${i}" data-f="pr"></div>`).join('')}</div><button class="btn" id="sp">Save plans</button>`},
 a_sys(){const s=S.sys;return `<div class="grid">${stat('CPU',s.cpu+'%',meter(s.cpu))}${stat('RAM',s.ram+'%',meter(s.ram))}${stat('Disk',s.disk+'%',meter(s.disk))}</div><div class="card"><div class="row"><button class="btn g" onclick="log('Clear cache');toast('Cache cleared')">Clear cache</button><button class="btn g" onclick="bulk('start')">Restart all projects</button><button class="btn d" onclick="bulk('stop')">Stop all</button></div></div>`},
 a_ann(){return `<div class="card"><label>Message for all users</label><textarea id="an2" rows="3">${esc(S.cfg.ann)}</textarea><br><br><div class="row"><button class="btn" id="ap2">Publish</button><button class="btn g" id="ax">Remove</button></div></div>`},
@@ -317,7 +359,7 @@ const AF={
 tickets:tkInit,a_tickets:tkInit,
 templates(){const el=$('#tpl');if(!API){el.innerHTML='<p class="note">This feature works when the server (run.py) is running.</p>';return}
  api('/api/templates').then(r=>{el.innerHTML=r.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p class="note">${esc(x.desc)}</p><button class="btn w" data-t="${x.id}">Deploy</button></div>`).join('');
-  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{try{toast('Deploying...');await api('/api/templates/'+b.dataset.t,{method:'POST'});toast('Deployed successfully ✔');await sync();go('projects')}catch(e){toast(e.message)}})}).catch(e=>toast(e.message))},
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{try{toast('Deploying...');await api('/api/templates/'+b.dataset.t,{method:'POST'});toast('Deployed successfully ✔');await sync();openCtrl()}catch(e){toast(e.message)}})}).catch(e=>toast(e.message))},
 plan(){$('#rr').onclick=async()=>{if(!API)return toast('This works when the server (run.py) is running');try{const r=await api('/api/redeem',{method:'POST',json:{code:$('#rc1').value}});toast('Plan: '+r.plan+' (until '+r.exp+')');await sync();build()}catch(e){toast(e.message)}}},
 a_theme(){const live=()=>{const t=S.cfg.theme||{};t.ac=$('#tc1').value;t.ac2=$('#tc2').value;t.name=$('#tn1').value;t.logo=$('#tl1').value;t.r=+$('#tr1').value;S.cfg.theme=t;applyTheme(t)};
  ['tc1','tc2','tn1','tl1','tr1'].forEach(i=>$('#'+i).oninput=live);
@@ -331,13 +373,13 @@ upload(){const dz=$('#dz'),fi=$('#fi');let files=[];const show=()=>$('#fl').inne
  dz.onclick=()=>fi.click();dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');files=[...e.dataTransfer.files];show()};fi.onchange=()=>{files=[...fi.files];show()};
  $('#dp').onclick=async()=>{if(API){if(!files.length)return toast('Choose a file first');const fd=new FormData();files.forEach(f=>fd.append('files',f));fd.append('name',$('#pn').value||files[0].name.replace(/\.\w+$/,''));fd.append('pyver',$('#pv').value);fd.append('cmd',$('#sc').value);fd.append('auto',$('#ar').checked);
-  try{toast('Uploading...');await api('/api/projects',{method:'POST',body:fd});toast('Deployed successfully ✔');await sync();return go('projects')}catch(e){return toast(e.message)}}
+  try{toast('Uploading...');await api('/api/projects',{method:'POST',body:fd});toast('Deployed successfully ✔');await sync();return openCtrl()}catch(e){return toast(e.message)}}
   const pl=S.plans.find(p=>p.n===S.user.plan)||S.plans[2];
   if(!files.length)return toast('Choose a file first');if(my().length>=pl.pj)return toast('Project limit reached, please upgrade your plan');
   if(files.some(f=>f.size>S.cfg.maxmb*1048576))return toast('File exceeds the size limit');
   const f=files.find(x=>x.name.endsWith('.py'))||files[0];
   S.projects.push({id:Date.now(),name:$('#pn').value||f.name.replace(/\.\w+$/,''),file:f.name,st:'running',cpu:5,ram:50,up:'0m',owner:S.user.email,py:$('#pv').value,auto:$('#ar').checked,logs:['[deploy] '+f.name,'[ok] running']});
-  log('Deploy: '+f.name);toast('Deployed successfully ✔');go('projects')}},
+  log('Deploy: '+f.name);toast('Deployed successfully ✔');openCtrl()}},
 console(){const sel=$('#cs'),co=$('#co');if(S.cid)sel.value=S.cid;const draw=async()=>{const p=S.projects.find(x=>x.id==sel.value);if(p&&API){try{p.logs=(await api('/api/projects/'+p.id+'/logs')).split('\n').concat(p.x||[])}catch(e){}}co.textContent=p?p.logs.join('\n'):'No projects yet';co.scrollTop=1e9};draw();
  if(API){clearInterval(window._lt);window._lt=setInterval(()=>S.page==='console'?draw():clearInterval(window._lt),3000)}sel.onchange=draw;
  $('#cc').onclick=()=>{const p=S.projects.find(x=>x.id==sel.value);if(p){p.logs=[];draw()}};
@@ -347,7 +389,7 @@ editor(){const sel=$('#es'),ed=$('#ed');
  const save=async r=>{if(API){try{await api('/api/projects/'+sel.value+'/file',{method:'PUT',json:{content:ed.value}});if(r)await api('/api/projects/'+sel.value+'/restart',{method:'POST'});toast('Saved')}catch(e){toast(e.message)}}else toast('File saved')};
  $('#sv').onclick=()=>save(false);$('#sr').onclick=()=>save(true)},
 env(){$('#ea').onclick=async()=>{const k=$('#ek').value.trim();if(!k)return;if(API){try{await api('/api/env',{method:'PUT',json:{k,v:$('#ev').value}});await sync();toast('Saved — restart the project to apply')}catch(e){toast(e.message)}return render()}S.env.push({k,v:'••••••••'});render()}},
-github(){const c=$('#gc');if(c)c.onclick=async()=>{const r=$('#gr').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r))return toast('Use the owner/name format');if(API){try{toast('Cloning...');await api('/api/github/deploy',{method:'POST',json:{repo:r,branch:$('#gb').value}});toast('GitHub deploy complete ✔');await sync();return go('projects')}catch(e){return toast(e.message)}}S.gh={repo:r,br:$('#gb').value};log('GitHub connected: '+r);render()};
+github(){const c=$('#gc');if(c)c.onclick=async()=>{const r=$('#gr').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r))return toast('Use the owner/name format');if(API){try{toast('Cloning...');await api('/api/github/deploy',{method:'POST',json:{repo:r,branch:$('#gb').value}});toast('GitHub deploy complete ✔');await sync();return openCtrl()}catch(e){return toast(e.message)}}S.gh={repo:r,br:$('#gb').value};log('GitHub connected: '+r);render()};
  const d=$('#gd');if(d){d.onclick=()=>toast('Deploy started');$('#gx').onclick=()=>{S.gh=null;render()}}},
 settings(){$('#ss').onclick=()=>{S.user.name=$('#sn').value||S.user.name;build();toast('Saved')}},
 a_users(){const draw=()=>{const q=($('#uq').value||'').toLowerCase();$('#ub').innerHTML=S.users.filter(u=>u.e.includes(q)||u.n.toLowerCase().includes(q)).map(u=>`<tr><td>${esc(u.n)}<div class="note" style="margin:0">${esc(u.e)}</div></td><td><select data-e="${esc(u.e)}" class="pl">${S.plans.map(p=>`<option ${p.n===u.plan?'selected':''}>${p.n}</option>`).join('')}</select></td><td>${u.role}</td><td>${u.ban?'<span class="badge er">Banned</span>':'<span class="badge ok">Active</span>'}</td><td class="row"><button class="btn s ${u.ban?'':'d'}" data-b="${esc(u.e)}">${u.ban?'Unban':'Ban'}</button><button class="btn g s" data-x="${esc(u.e)}">Delete</button></td></tr>`).join('');
@@ -359,6 +401,82 @@ a_ann(){$('#ap2').onclick=()=>{S.cfg.ann=$('#an2').value;saveCfg();log('Announce
 a_cfg(){$('#sc2').onclick=()=>{document.querySelectorAll('[data-c]').forEach(i=>S.cfg[i.dataset.c]=i.checked);S.cfg.maxmb=+$('#mx').value||25;saveCfg();log('Site settings updated');toast('Saved')}}
 };
 setInterval(()=>{if(S.user&&S.page==='a_sys'){S.sys.cpu=20+Math.random()*60|0;S.sys.ram=40+Math.random()*40|0;render()}},3000);
+
+/* ===== v3: control panel, chat, popups, limits ===== */
+window.openCtrl=(id,tab)=>{const l=my().sort((a,b)=>b.id-a.id);S.pid=id||(l[0]&&l[0].id);S.tab=tab||'term';S.page='ctrl';render()};
+function startPoll(){if(!API||window._pp)return;let last=-1;const go2=async()=>{if(!S.user)return;try{const r=await api('/api/popups?after='+last);if(last<0)last=r.last;else{last=r.last;r.items.forEach(i=>showPopup(i.body))}}catch(e){}};go2();window._pp=setInterval(go2,8000)}
+window.showPopup=m=>{const d=document.createElement('div');d.className='pu';d.innerHTML=`<div class="card"><div class="puh">📣 Message from SHIHAB X HOSTING</div><p style="margin-bottom:18px;line-height:1.6">${esc(m)}</p><button class="btn w">OK</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)};
+const NOSRV='This works when the server (run.py) is running';
+async function dl(path,name){if(!API)return toast(NOSRV);try{const h={};if(live&&fb.auth&&fb.auth.currentUser)h.Authorization='Bearer '+await fb.auth.currentUser.getIdToken();const r=await fetch(API+path,{headers:h});if(!r.ok)throw new Error(r.statusText);const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}catch(e){toast(e.message)}}
+const spark=(a,i,c)=>{if(!a||a.length<2)return '';const mx=Math.max(1,...a.map(v=>v[i])),w=200,h=36,pts=a.map((v,k)=>(k/(a.length-1)*w).toFixed(1)+','+(h-2-v[i]/mx*(h-6)).toFixed(1)).join(' ');return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${c}" stroke-width="2" points="${pts}"/></svg>`};
+function mcards(p){const pr=(S.plans.find(x=>x.n===S.user.plan)||S.plans[0]).ram;return stat('CPU',p.cpu+'%',meter(Math.min(100,p.cpu))+'<div id="spc"></div>')+stat('RAM',p.ram+' MB',meter(Math.min(100,p.ram/pr*100))+'<div id="spr"></div>')+stat('Uptime',p.up)}
+const bub=(m,me)=>`<div class="bub ${m.who===me?'me':''}"><div>${esc(m.body)}</div><small>${esc(m.ts)}</small></div>`;
+P.overview=()=>{const m=my(),r=m.filter(p=>p.st==='running').length,ram=m.reduce((a,p)=>a+p.ram,0),lim=S.user.lim,pl=S.plans.find(p=>p.n===S.user.plan)||S.plans[0];
+ return `<div class="card welcome big"><div><h3>Welcome back, ${esc(S.user.name)} 👋</h3><p class="note" style="margin:6px 0 0">Everything you host, at a glance.</p></div><div class="row"><button class="btn" onclick="go('upload')">＋ New deploy</button><button class="btn g" onclick="go('templates')">🧩 Templates</button></div></div>
+ <div class="grid">${stat('Total projects',m.length+' / '+(lim==null?'∞':lim))}${stat('Running projects',r)}${stat('RAM usage',ram+' MB',meter(Math.min(100,ram/pl.ram*100)))}${stat('Plan',S.user.plan)}</div>
+ <div class="two"><div class="card"><h3 style="margin-bottom:10px">Recent projects</h3>${m.slice(0,5).map(p=>`<div class="tog"><span>${stb(p.st)} <b>${esc(p.name)}</b> <small class="note">${p.up}</small></span><button class="btn g s" onclick="openCtrl(${p.id})">Manage</button></div>`).join('')||'<p class="note">No projects yet. Upload a file to get started.</p>'}</div>
+ <div class="card"><h3>RAM by project (MB)</h3>${m.length?bars(m.map(p=>[p.name,p.ram])):'<p class="note">No projects yet</p>'}</div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="row"><button class="btn" onclick="go('upload')">Upload files</button><button class="btn g" onclick="go('github')">Connect GitHub repo</button><button class="btn g" onclick="go('chat')">💬 Live chat</button><button class="btn g" onclick="go('tickets')">🎫 Support ticket</button></div></div>`};
+P.projects=()=>{const m=my();return `<div class="row" style="margin-bottom:16px"><button class="btn" onclick="go('upload')">＋ New project</button><button class="btn g" onclick="go('templates')">🧩 Templates</button></div><div class="pgrid">${m.map(p=>`<div class="card pc"><div class="row" style="justify-content:space-between"><h3>${esc(p.name)}</h3>${stb(p.st)}</div><p class="note">🐍 ${p.py} · 📄 ${esc(p.file)} · ⏱ ${p.up}</p><div class="row"><span class="badge">CPU ${p.cpu}%</span><span class="badge">RAM ${p.ram} MB</span></div><div class="row" style="margin-top:14px"><button class="btn s" onclick="openCtrl(${p.id})">🎛️ Control Panel</button><button class="btn g s" onclick="act(${p.id},'${p.st==='running'?'stop':'start'}')">${p.st==='running'?'Stop':'Start'}</button><button class="btn g s" onclick="act(${p.id},'restart')">Restart</button></div></div>`).join('')||'<div class="card">No projects yet. Upload a file to get started.</div>'}</div>`};
+P.ctrl=()=>{const p=S.projects.find(x=>x.id==S.pid);if(!p)return '<div class="card">Project not found. <button class="btn s" onclick="go(\'projects\')">Back</button></div>';
+ const T=[['term','🖥️ Terminal'],['files','📁 Files'],['set','⚙️ Settings']];
+ return `<div class="card cph"><div class="row"><div><div class="row"><button class="btn g s" onclick="go('projects')">← Projects</button><h2 style="font-size:24px">${esc(p.name)}</h2><span id="cst">${stb(p.st)}</span></div><p class="note" style="margin:8px 0 0">🐍 Python ${p.py} · 📄 ${esc(p.file)} · ${p.auto?'🔁 auto-restart on':'auto-restart off'}${isA()&&p.owner!==S.user.email?' · 👤 '+esc(p.owner):''}</p></div>
+ <div class="row"><button class="btn s" data-a="start">▶ Start</button><button class="btn g s" data-a="restart">⟳ Restart</button><button class="btn g s" data-a="stop">■ Stop</button><button class="btn g s" id="bk">⬇ Backup</button><button class="btn d s" data-a="delete">🗑 Delete</button></div></div></div>
+ <div class="grid" id="cm">${mcards(p)}</div><div class="tabs" id="ctabs" style="max-width:440px">${T.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}</div><div id="ct"></div>`};
+AF.ctrl=()=>{const p=S.projects.find(x=>x.id==S.pid);if(!p)return;const ct=$('#ct');
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(p.id,b.dataset.a));$('#bk').onclick=()=>dl('/api/projects/'+p.id+'/backup',p.name+'.zip');
+ const lines=()=>[...(p.logs||[]),...(p.x||[])].slice(p.skip||0);
+ const paint=()=>{const co=$('#co');if(!co)return;co.innerHTML=lines().map(l=>`<div class="${/error|traceback|exception|failed/i.test(l)?'le':/warn/i.test(l)?'lw':''}">${esc(l)||'&nbsp;'}</div>`).join('')||'<div style="color:var(--mu)">Waiting for output…</div>';if($('#as')&&$('#as').checked)co.scrollTop=1e9};
+ const pull=async()=>{if(API){try{p.logs=(await api('/api/projects/'+p.id+'/logs')).split('\n')}catch(e){}}else if(p.st==='running'){p.logs.push('[run] heartbeat '+new Date().toLocaleTimeString())}paint()};
+ const tabs={
+ term(){ct.innerHTML=`<div class="term2"><div class="tbar"><span class="dots"><i></i><i></i><i></i></span><span class="tt">${esc(p.name)} — live terminal</span><span class="row"><label class="chk"><input type="checkbox" id="as" checked> Auto-scroll</label><button class="btn g s" id="tc">Clear</button><button class="btn g s" id="td">⬇ Logs</button></span></div><div class="console big" id="co"></div><div class="tin"><span>$</span><input id="ci" placeholder="pip install requests   (runs inside the container)" autocomplete="off"><button class="btn s" id="cr">Run</button></div></div>`;
+  $('#tc').onclick=()=>{p.skip=[...(p.logs||[]),...(p.x||[])].length;paint()};
+  $('#td').onclick=()=>{const b=new Blob([lines().join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=p.name+'-logs.txt';a.click()};
+  const run=async()=>{const c=$('#ci').value.trim();if(!c)return;$('#ci').value='';(p.x=p.x||[]).push('$ '+c);if(API){try{const r=await api('/api/projects/'+p.id+'/exec',{method:'POST',json:{cmd:c}});p.x.push(r.out)}catch(e){p.x.push('[error] '+e.message)}}else p.x.push('[demo] command accepted');paint()};
+  $('#cr').onclick=run;$('#ci').onkeydown=e=>{if(e.key==='Enter')run()};pull()},
+ files(){ct.innerHTML=`<div class="two" style="grid-template-columns:260px 1fr"><div class="card"><div class="row" style="justify-content:space-between"><h3>Files</h3><span class="row"><button class="btn g s" id="fn">＋ New</button><button class="btn g s" id="fu">⬆ Upload</button></span></div><input type="file" id="fi2" multiple class="hide"><div id="fl2" style="margin-top:10px"></div></div><div class="card"><div class="row" style="justify-content:space-between"><b id="fname">Select a file</b><span class="row"><button class="btn s" id="fs">Save</button><button class="btn g s" id="fsr">Save & Restart</button><button class="btn d s" id="fd">Delete</button></span></div><textarea class="code" id="fe" style="height:420px;margin-top:10px" spellcheck="false"></textarea></div></div>`;
+  let cur='';const fe=$('#fe'),nm=$('#fname'),q2=f=>'/api/projects/'+p.id+'/fs?path='+encodeURIComponent(f);
+  const opn=async f=>{cur=f;nm.textContent=f;if(API){try{fe.value=await api(q2(f))}catch(e){toast(e.message)}}else fe.value='# demo file: '+f+'\nprint("hello")'};
+  const list=async()=>{let r=[{path:p.file,size:0}];if(API){try{r=await api('/api/projects/'+p.id+'/files')}catch(e){toast(e.message)}}
+   $('#fl2').innerHTML=r.map(f=>`<button class="btn g w" style="text-align:left;margin-bottom:5px;font-size:13px" data-f="${esc(f.path)}">📄 ${esc(f.path)}${f.size?' <small class="note">'+(f.size/1024).toFixed(1)+' KB</small>':''}</button>`).join('');
+   $('#fl2').querySelectorAll('button').forEach(b=>b.onclick=()=>opn(b.dataset.f))};
+  const save=async rs=>{if(!cur)return toast('Select a file first');if(API){try{await api(q2(cur),{method:'PUT',json:{content:fe.value}});if(rs)await api('/api/projects/'+p.id+'/restart',{method:'POST'});toast('Saved')}catch(e){toast(e.message)}}else toast('Saved')};
+  $('#fs').onclick=()=>save(false);$('#fsr').onclick=()=>save(true);
+  $('#fd').onclick=async()=>{if(!cur||!confirm('Delete '+cur+'?'))return;if(API){try{await api(q2(cur),{method:'DELETE'});cur='';fe.value='';nm.textContent='Select a file';list()}catch(e){toast(e.message)}}};
+  $('#fn').onclick=async()=>{const n=prompt('New file name (e.g. utils.py)');if(!n)return;cur=n;nm.textContent=n;fe.value='';await save(false);list()};
+  $('#fu').onclick=()=>$('#fi2').click();$('#fi2').onchange=async e=>{if(!API)return toast(NOSRV);const fd=new FormData();[...e.target.files].forEach(f=>fd.append('files',f));try{await api('/api/upload/'+p.id,{method:'POST',body:fd});toast('Uploaded');list()}catch(x){toast(x.message)}};list()},
+ set(){ct.innerHTML=`<div class="two"><div class="card"><h3>Project settings</h3><label>Project name</label><input id="sn2" value="${esc(p.name)}"><label>Start command</label><input id="sc3" value="${esc(p.cmd||'python '+p.file)}"><label>Python version</label><select id="sv2">${['3.12','3.11','3.10','3.9'].map(v=>`<option ${v===p.py?'selected':''}>${v}</option>`).join('')}</select><div class="tog"><span>Auto-restart on crash</span><span class="sw"><input type="checkbox" id="sa2" ${p.auto?'checked':''}><i></i></span></div><br><button class="btn" id="ss2">Save settings</button><p class="note">Restart the project to apply changes.</p></div>
+  <div class="card"><h3>Install packages</h3><div class="row" style="margin-top:10px"><input id="pp" placeholder="requests flask aiohttp" style="flex:1"><button class="btn" id="pi">pip install</button></div><pre class="console" id="po" style="height:150px;margin-top:12px"></pre><p class="note">Runs inside the running container. Add packages to requirements.txt to keep them after a rebuild.</p><h3 style="margin-top:18px">Environment variables</h3><p class="note">Shared across all your projects.</p><button class="btn g" onclick="go('env')">Manage environment →</button></div></div>`;
+  $('#ss2').onclick=async()=>{const j={name:$('#sn2').value,cmd:$('#sc3').value,pyver:$('#sv2').value,auto:$('#sa2').checked};if(API){try{await api('/api/projects/'+p.id,{method:'PATCH',json:j});await sync();toast('Saved — restart to apply');render()}catch(e){toast(e.message)}}else{Object.assign(p,{name:j.name,cmd:j.cmd,py:j.pyver,auto:j.auto});toast('Saved');render()}};
+  $('#pi').onclick=async()=>{const k=$('#pp').value.trim();if(!/^[\w.\-=<>!,\[\] ]+$/.test(k))return toast('Enter package names');const o=$('#po');if(!API){o.textContent='[demo] '+k;return}o.textContent='Installing…';try{const r=await api('/api/projects/'+p.id+'/exec',{method:'POST',json:{cmd:'pip install --no-cache-dir '+k}});o.textContent=r.out}catch(e){o.textContent=e.message}}}};
+ document.querySelectorAll('#ctabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;document.querySelectorAll('#ctabs button').forEach(x=>x.classList.toggle('on',x===b));tabs[S.tab]()});tabs[S.tab]();
+ const tick=async()=>{if(S.page!=='ctrl'||S.pid!=p.id){clearInterval(window._cp);return}if(S.tab==='term')await pull();
+  if(API){try{const l=await api('/api/projects'),n=l.find(x=>x.id===p.id);if(n){Object.assign(p,n);$('#cm').innerHTML=mcards(p);$('#cst').innerHTML=stb(p.st);const h=await api('/api/projects/'+p.id+'/stats');$('#spc').innerHTML=spark(h,0,'var(--ac)');$('#spr').innerHTML=spark(h,1,'var(--ac2)')}}catch(e){}}};
+ clearInterval(window._cp);window._cp=setInterval(tick,2500)};
+P.chat=()=>`<div class="card chat"><div class="chead">💬 Live chat with support</div><div id="cm2" class="cbody"></div><div class="tin"><input id="cin" placeholder="Type a message..." autocomplete="off"><button class="btn s" id="cs2">Send</button></div></div>`;
+AF.chat=()=>{const body=$('#cm2');if(!API){body.innerHTML='<p class="note">'+NOSRV+'.</p>';return}let last=0;
+ const load=async()=>{try{const r=await api('/api/chat?after='+last);r.forEach(m=>{last=Math.max(last,m.id);body.insertAdjacentHTML('beforeend',bub(m,'user'))});if(r.length)body.scrollTop=1e9}catch(e){}};
+ load();clearInterval(window._ch);window._ch=setInterval(()=>S.page==='chat'?load():clearInterval(window._ch),3000);
+ const send=async()=>{const v=$('#cin').value.trim();if(!v)return;$('#cin').value='';try{await api('/api/chat',{method:'POST',json:{body:v}});load()}catch(e){toast(e.message)}};$('#cs2').onclick=send;$('#cin').onkeydown=e=>{if(e.key==='Enter')send()}};
+P.a_chat=()=>`<div class="two" style="grid-template-columns:300px 1fr"><div class="card"><h3 style="margin-bottom:10px">Conversations</h3><div id="cl3"></div></div><div class="card chat"><div class="chead" id="ch3">Select a conversation</div><div id="cb3" class="cbody"></div><div class="tin"><input id="ci3" placeholder="Reply..." autocomplete="off"><button class="btn s" id="cs3">Send</button></div></div></div>`;
+AF.a_chat=()=>{const lst=$('#cl3'),body=$('#cb3');if(!API){lst.innerHTML='<p class="note">'+NOSRV+'.</p>';return}let cur=S.chatTo||'',last=0;S.chatTo='';
+ const th=async()=>{if(!cur)return;try{const r=await api('/api/admin/chat?email='+encodeURIComponent(cur)+'&after='+last);r.forEach(m=>{last=Math.max(last,m.id);body.insertAdjacentHTML('beforeend',bub(m,'admin'))});if(r.length)body.scrollTop=1e9}catch(e){}};
+ const open=e=>{cur=e;last=0;body.innerHTML='';$('#ch3').textContent='💬 '+e;th()};
+ const list=async()=>{try{const r=await api('/api/admin/chats');lst.innerHTML=r.map(c=>`<button class="btn g w" style="text-align:left;margin-bottom:6px" data-e="${esc(c.usr)}"><b>${esc(c.usr)}</b>${c.unread?` <span class="badge pr">${c.unread} new</span>`:''}<br><small class="note">${esc(c.body)}</small></button>`).join('')||'<p class="note">No conversations yet. Use 💬 in User Management to start one.</p>';lst.querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.e))}catch(e){}};
+ if(cur)open(cur);list();clearInterval(window._ch);window._ch=setInterval(()=>{if(S.page!=='a_chat')return clearInterval(window._ch);list();th()},3000);
+ const send=async()=>{const v=$('#ci3').value.trim();if(!v||!cur)return;$('#ci3').value='';try{await api('/api/admin/chat',{method:'POST',json:{email:cur,body:v}});th()}catch(e){toast(e.message)}};$('#cs3').onclick=send;$('#ci3').onkeydown=e=>{if(e.key==='Enter')send()}};
+P.a_popup=()=>`<div class="card"><h3>📣 Send a popup message</h3><p class="note">Appears as a popup on the user's screen within a few seconds.</p><label>Send to</label><select id="pt2"><option value="*">All users</option>${S.users.map(u=>`<option value="${esc(u.e)}">${esc(u.e)}</option>`).join('')}</select><label>Message</label><textarea id="pm" rows="4" placeholder="Write your message..."></textarea><br><br><button class="btn" id="ps">Send popup</button></div>`;
+AF.a_popup=()=>{$('#ps').onclick=async()=>{const m=$('#pm').value.trim();if(!m)return toast('Write a message');if(!API){showPopup(m);return}try{await api('/api/admin/popup',{method:'POST',json:{body:m,to:$('#pt2').value}});toast('Popup sent');$('#pm').value=''}catch(e){toast(e.message)}}};
+P.a_users=()=>`<div class="card tw"><div class="row" style="margin-bottom:12px"><input id="uq" placeholder="Search users..." style="max-width:280px"><span class="note" style="margin:0">Project limit: empty = unlimited</span></div><table><tr><th>User</th><th>Plan</th><th>Status</th><th>Projects</th><th>Limit</th><th>Actions</th></tr><tbody id="ub"></tbody></table></div>`;
+AF.a_users=()=>{const used=e=>S.projects.filter(p=>p.owner===e).length,patch=(e,j)=>API&&api('/api/admin/users',{method:'PATCH',json:{email:e,...j}}).catch(x=>toast(x.message));
+ const draw=()=>{const s=($('#uq').value||'').toLowerCase();$('#ub').innerHTML=S.users.filter(u=>u.e.includes(s)||u.n.toLowerCase().includes(s)).map(u=>`<tr><td>${esc(u.n)}<div class="note" style="margin:0">${esc(u.e)}</div></td><td><select class="pl" data-e="${esc(u.e)}">${S.plans.map(p=>`<option ${p.n===u.plan?'selected':''}>${p.n}</option>`).join('')}</select></td><td>${u.ban?'<span class="badge er">Banned</span>':u.susp?'<span class="badge pr">Suspended</span>':'<span class="badge ok">Active</span>'}</td><td>${used(u.e)}</td><td><input class="lm" type="number" min="0" placeholder="∞" value="${u.lim==null?'':u.lim}" data-e="${esc(u.e)}" style="width:84px"></td><td class="row"><button class="btn g s" data-s="${esc(u.e)}">${u.susp?'Unsuspend':'Suspend'}</button><button class="btn s ${u.ban?'':'d'}" data-b="${esc(u.e)}">${u.ban?'Unban':'Ban'}</button><button class="btn g s" data-m="${esc(u.e)}" title="Chat">💬</button><button class="btn g s" data-x="${esc(u.e)}">Delete</button></td></tr>`).join('');
+  const U=e=>S.users.find(u=>u.e===e);
+  document.querySelectorAll('.pl').forEach(el=>el.onchange=()=>{U(el.dataset.e).plan=el.value;patch(el.dataset.e,{plan:el.value});log('Plan changed: '+el.dataset.e);toast('Updated')});
+  document.querySelectorAll('.lm').forEach(el=>el.onchange=()=>{const v=el.value===''?-1:Math.max(0,+el.value);U(el.dataset.e).lim=v<0?null:v;patch(el.dataset.e,{lim:v});toast(v<0?'Unlimited projects':'Limit set to '+v)});
+  document.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{const u=U(el.dataset.s);u.susp=!u.susp;patch(u.e,{susp:u.susp});log((u.susp?'Suspend: ':'Unsuspend: ')+u.e);draw()});
+  document.querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const u=U(el.dataset.b);u.ban=!u.ban;patch(u.e,{ban:u.ban});log((u.ban?'Ban: ':'Unban: ')+u.e);draw()});
+  document.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{S.chatTo=el.dataset.m;go('a_chat')});
+  document.querySelectorAll('[data-x]').forEach(el=>el.onclick=()=>{if(confirm('Delete this user?')){if(API)api('/api/admin/users?email='+encodeURIComponent(el.dataset.x),{method:'DELETE'}).catch(x=>toast(x.message));S.users=S.users.filter(u=>u.e!==el.dataset.x);log('User deleted: '+el.dataset.x);draw()}})};draw();$('#uq').oninput=draw};
 window.S=S;window.render=render;window.toast=toast;window.log=log;
 </script>
 </body>
